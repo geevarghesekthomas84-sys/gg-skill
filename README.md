@@ -4,9 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/geevarghesekthomas84-sys/gg/actions/workflows/ci.yml"><img src="https://github.com/geevarghesekthomas84-sys/gg/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/version-0.2.0-9befc3?labelColor=15231e" alt="Version 0.2.0">
-  <img src="https://img.shields.io/badge/Node.js-22%2B-9befc3?labelColor=15231e" alt="Node.js 22 or newer">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-9befc3?labelColor=15231e" alt="MIT license"></a>
+  &nbsp; <code>v0.2.0</code> &nbsp; <code>Node.js 22+</code> &nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
