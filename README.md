@@ -1,207 +1,192 @@
-<div align="center">
+<p align="center">
+  <img src="assets/readme-hero.svg" alt="gg — Good workflows. Great builds. Eight engineering skills for Codex, Antigravity, and Claude Code." width="100%">
+</p>
 
-# gg
+<p align="center">
+  <a href="https://github.com/geevarghesekthomas84-sys/gg/actions/workflows/ci.yml"><img src="https://github.com/geevarghesekthomas84-sys/gg/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/version-0.2.0-9befc3?labelColor=15231e" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/Node.js-22%2B-9befc3?labelColor=15231e" alt="Node.js 22 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-9befc3?labelColor=15231e" alt="MIT license"></a>
+</p>
 
-### A focused engineering toolkit for Codex, Antigravity, and Claude Code
+<p align="center">
+  <strong>A shared engineering toolkit for your coding agents.</strong><br>
+  Eight focused workflows. Plain Markdown. Install only what you need.
+</p>
 
-Plan clearly. Build working changes. Verify what matters.
+<p align="center">
+  <a href="#get-started">Get started</a> &nbsp;·&nbsp;
+  <a href="#the-toolkit">Explore the skills</a> &nbsp;·&nbsp;
+  <a href="docs/ide-setup.md">IDE setup</a> &nbsp;·&nbsp;
+  <a href="docs/installer.md">Installer reference</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-![Version](https://img.shields.io/badge/version-0.2.0-16a085)
-![Node](https://img.shields.io/badge/Node.js-22%2B-417e38)
-![License](https://img.shields.io/badge/license-MIT-blue)
+---
 
-[Quick start](#quick-start) · [Workflows](#workflows) · [Installer](#installer) · [Contributing](CONTRIBUTING.md)
+## Your agent. A more consistent workflow.
 
-</div>
+gg gives your coding agent reusable instructions for planning, implementation, debugging, and review. Keep the same working approach as you move between editors, and customize the Markdown to fit your projects.
 
-gg gives Codex, Antigravity IDE, and Claude Code eight reusable engineering workflows, a project instruction
-template, and a dependency-free installer. Start with four core skills or install
-the complete set. All workflows are plain Markdown you can read and customize.
+<table>
+<tr>
+<td width="33%" valign="top">
+<strong>01 &nbsp; Bring your IDE</strong><br><br>
+Use Codex, Antigravity, or Claude Code. One installer puts skills in each host’s project directory.
+</td>
+<td width="33%" valign="top">
+<strong>02 &nbsp; Keep it readable</strong><br><br>
+Every workflow is a short <code>SKILL.md</code>. Read it, edit it, and see exactly what it asks your agent to do.
+</td>
+<td width="33%" valign="top">
+<strong>03 &nbsp; Stay in control</strong><br><br>
+Preview changes before installing. Track owned files. Preserve your edits when uninstalling.
+</td>
+</tr>
+</table>
 
-Inspired by the workflow-toolkit approach of [ECC](https://github.com/affaan-m/ECC).
-gg is an independent implementation with original workflows and installer code.
-It is not affiliated with OpenAI or ECC and does not claim ECC feature parity.
+## Get started
 
-## Quick start
+You need **Node.js 22+**, **Git**, and a supported coding agent. Your agent uses its existing account setup; the installer needs no API key or npm dependencies.
 
-Requirements: Node.js 22 or newer, Git, and one of the supported environments with local skill
-support. Clone or download this repository, then open a terminal in its root.
+**1. Get gg**
 
-```powershell
+```sh
 git clone https://github.com/geevarghesekthomas84-sys/gg.git
 cd gg
 ```
 
-No `npm install` or API key is needed for the installer.
-Each host still requires its own normal installation and account setup.
+**2. Install into your project**
 
-Preview the files gg would install into an **existing project directory**:
-
-```powershell
-node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full --dry-run
-```
-
-Apply the install, then check it:
+Replace the example with an **existing project folder**. Use `--host all` for all three hosts, or choose `codex`, `antigravity`, or `claude`.
 
 ```powershell
 node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full
+```
+
+On macOS or Linux, use your project path, such as `/home/me/projects/my-app`. Add `--dry-run` to preview the install without writing files.
+
+**3. Open your project and try a skill**
+
+| In your agent | Try this |
+| :--- | :--- |
+| **Codex** | `Use $gg-plan to plan adding CSV export. Do not implement it yet.` |
+| **Claude Code** | `/gg-plan Plan adding CSV export. Do not implement it yet.` |
+| **Antigravity** | `Use the gg-plan skill to plan adding CSV export. Do not implement it yet.` |
+
+Reload the agent session if new skills do not appear. Then check the installation:
+
+```powershell
 node bin/gg.mjs doctor --target "C:\projects\my-app" --host all
 ```
 
-On macOS or Linux, replace the target with a path such as `/home/me/projects/my-app`.
-The same Node commands work on all three platforms. Paths above are examples;
-replace them with your actual project path.
+[IDE setup and troubleshooting →](docs/ide-setup.md)
 
-Open that project in your IDE. In Codex, try:
+## The toolkit
 
-```text
-Use $gg-plan to plan adding CSV export to this application.
-Use $gg-build to implement the CSV export and verify the acceptance criteria.
-Use $gg-review to review my uncommitted changes for regressions.
+Start with **core** for everyday work, or choose **full** for all eight skills.
+
+| | Skill | What you get | Profile |
+| :--- | :--- | :--- | :--- |
+| **01** | [`gg-plan`](skills/gg-plan/SKILL.md) | A plan grounded in your codebase, with acceptance checks | Core |
+| **02** | [`gg-build`](skills/gg-build/SKILL.md) | A complete implementation with relevant verification | Core |
+| **03** | [`gg-debug`](skills/gg-debug/SKILL.md) | A reproducible failure, its cause, and a requested fix | Core |
+| **04** | [`gg-review`](skills/gg-review/SKILL.md) | Prioritized findings backed by code evidence | Core |
+| **05** | [`gg-test`](skills/gg-test/SKILL.md) | Tests for behavior, boundaries, and regressions | Full |
+| **06** | [`gg-security`](skills/gg-security/SKILL.md) | A scoped defensive review of trust boundaries | Full |
+| **07** | [`gg-docs`](skills/gg-docs/SKILL.md) | Documentation checked against the implementation | Full |
+| **08** | [`gg-handoff`](skills/gg-handoff/SKILL.md) | A compact checkpoint with evidence and next steps | Full |
+
+**Full includes Core.** With no profile flag, gg installs Core. These skills guide your agent; they do not create background agents or enforce policies automatically.
+
+## Three hosts. One source of truth.
+
+| Host | Project skill directory | Optional project instructions |
+| :--- | :--- | :--- |
+| **Codex** · CLI, app, IDE integration | `.agents/skills/` | `AGENTS.md` |
+| **Antigravity** · IDE, compatible app and CLI | `.agents/skills/` | `AGENTS.md` |
+| **Claude Code** · CLI and IDE integration | `.claude/skills/` | `CLAUDE.md` |
+
+Codex and Antigravity share files. gg tracks registered owners so removing one host keeps files used by the other. Add `--with-instructions` to install optional instructions; existing unowned files are never overwritten.
+
+<details>
+<summary><strong>Installation, updates, and removal</strong></summary>
+
+Run these from the gg checkout, replacing the target with your project folder:
+
+```powershell
+# Preview the complete installation
+node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full --dry-run
+
+# Inspect installed files
+node bin/gg.mjs doctor --target "C:\projects\my-app" --host all
+
+# Preview removal for Claude Code only
+node bin/gg.mjs uninstall --target "C:\projects\my-app" --host claude --dry-run
+
+# Remove unchanged managed files for all hosts
+node bin/gg.mjs uninstall --target "C:\projects\my-app" --host all
 ```
 
-In Claude Code, invoke `/gg-plan` or `/gg-review`. In Antigravity, ask the agent
-to use the `gg-plan` skill and inspect it in the Customizations menu. Reload the
-agent session if new skills do not appear.
+To update skills, rerun install from an updated gg checkout. Locally modified or unowned files cause a conflict before installation writes anything. Uninstall preserves edited files. Switching profiles is additive.
 
-## Supported hosts
+[Complete installer reference →](docs/installer.md)
 
-| Host option | Environment | Installed skills | Optional instructions |
-| --- | --- | --- | --- |
-| `codex` (default) | Codex CLI, desktop app, IDE integration | `.agents/skills/gg-*/SKILL.md` | `AGENTS.md` |
-| `antigravity` | Antigravity IDE and compatible App/CLI | `.agents/skills/gg-*/SKILL.md` | `AGENTS.md` |
-| `claude` | Claude Code CLI and IDE integration | `.claude/skills/gg-*/SKILL.md` | `CLAUDE.md` |
-| `all` | All three in one project | Both directories, shared files written once | Both instruction files |
+</details>
 
-The project paths follow the official [Codex skills](https://developers.openai.com/codex/skills/),
-[Antigravity skills](https://antigravity.google/docs/skills/), and
-[Claude Code skills](https://code.claude.com/docs/en/skills) documentation.
-The `claude` adapter targets Claude Code, not the general Claude web chat.
-See [IDE setup and smoke checks](docs/ide-setup.md) for details and verification limits.
+<details>
+<summary><strong>Prefer a native Codex plugin?</strong></summary>
 
-## Workflows
-
-| Skill | Outcome | Profile |
-| --- | --- | --- |
-| `$gg-plan` | Implementation plan grounded in the repository | core, full |
-| `$gg-build` | Complete behavior with relevant verification | core, full |
-| `$gg-debug` | Reproducer, causal explanation, and requested fix | core, full |
-| `$gg-review` | Actionable findings backed by code evidence | core, full |
-| `$gg-test` | Tests for contracts, boundaries, and regressions | full |
-| `$gg-security` | Scoped defensive review of trust boundaries | full |
-| `$gg-docs` | Documentation checked against the implementation | full |
-| `$gg-handoff` | Compact checkpoint with evidence and next steps | full |
-
-The `$` examples in the table use Codex syntax; use `/gg-name` in Claude Code
-or ask for the skill by name in Antigravity. Skill selection
-and execution depend on the host. These are instructions, not background
-agents or automatically enforced policies.
-
-## Installer
-
-```text
-node bin/gg.mjs list
-node bin/gg.mjs install --target <project> --host codex --profile core
-node bin/gg.mjs install --target <project> --host all --profile full --with-instructions
-node bin/gg.mjs doctor --target <project> --host all --json
-node bin/gg.mjs uninstall --target <project> --host claude --dry-run
-node bin/gg.mjs uninstall --target <project> --host all
-```
-
-- `--target` is explicit and must already exist. The installer never changes your
-  global Codex configuration, models, permission settings, or installed plugins.
-- `core` is the default. Installation is additive: moving from full to core keeps
-  previously installed skills. Uninstall first for a clean profile switch.
-- `--host` selects `codex`, `antigravity`, `claude`, or `all`; the default remains
-  `codex` for older commands. Use the same host selection for doctor and uninstall.
-- `--with-instructions` installs the [starter instructions](templates/AGENTS.md)
-  under the host-specific filenames. `--with-agents` is a backwards-compatible alias. If you
-  already have an unowned destination instruction file, installation stops before making changes.
-  Merge the template manually if you want to preserve your existing instructions.
-- Each owned file is recorded with a SHA-256 hash in `.gg/install-state.json`.
-  Existing unowned files and modified owned files cause an install conflict.
-- Version 2 ownership state tracks each host. Codex and Antigravity share skills
-  and instructions; removing one registered host preserves the other's files.
-  A version 1 state is migrated as Codex ownership on the next mutation. Dry runs
-  and doctor do not rewrite it. Do not use the old v0.1 installer on v2 state.
-- Host registration tracks installer ownership, not IDE discovery. Antigravity may
-  already see skills installed for Codex; register both hosts before relying on
-  shared-file preservation. Updating a shared skill updates it for both hosts.
-- Rerun install from an updated checkout to update unchanged managed skills.
-  To keep a local customization, copy it to a differently named skill, then remove
-  the conflicting managed file deliberately before reinstalling.
-- Uninstall deletes only unchanged files recorded in its state. Modified files
-  are preserved and remain recorded. Empty directories are left in place.
-- `doctor` checks copied files against the ownership record. Missing or modified
-  files and absent installations return exit code 1. It does not validate Codex
-  authentication, model access, or the semantic quality of skill outputs.
-- `--dry-run` performs validation without writing. `--json` provides structured
-  successful results; errors are reported on stderr with exit code 1.
-
-Keep `.gg/install-state.json` on the machine where you install; it is ignored by
-this repository. You may commit installed `.agents/skills/` files to share them
-with teammates. A fresh clone lacks ownership state and will not adopt these files;
-update shared skills from the original managed checkout or review changes manually.
-
-## Native plugin option
-
-A native Codex marketplace manifest is also included for users of a Codex version
-with `plugin marketplace add` and `plugin add`. From a local checkout:
+On a Codex version with native plugin support:
 
 ```powershell
 codex plugin marketplace add "C:\path\to\gg"
 codex plugin add gg@gg
 ```
 
-Use your actual checkout path. The plugin exposes all eight skills; it does not
-install the project `AGENTS.md`. Use either the plugin or the copied skills in a
-given project to avoid duplicate skill names. Plugin lifecycle is managed by Codex,
-so the gg installer's `doctor` and `uninstall` do not apply to plugin installs.
+Use your actual gg checkout path. The plugin exposes all eight skills but does not install project instructions. Choose either the plugin or copied project skills to avoid duplicate names.
 
-The manifests are statically validated. A native plugin installation and skill
-invocation must still be tested in your chosen Codex client. This release bundles
-no hooks or MCP servers, so there is no `/hooks` trust step for gg.
+Plugin lifecycle belongs to Codex; gg’s `doctor` and `uninstall` only manage copied skills. The plugin manifests are statically checked; native plugin loading remains unverified. No hooks or MCP servers are bundled.
 
-## Project layout
+</details>
 
-```text
-gg/
-  skills/                 Eight canonical SKILL.md workflows
-  templates/AGENTS.md      Optional project instructions
-  bin/gg.mjs              Command-line interface
-  src/installer.mjs       Ownership, preflight, and file lifecycle
-  src/hosts.mjs           IDE paths and shared-file ownership mapping
-  catalog.json            Core and full profiles
-  .codex-plugin/          Native Codex plugin manifest
-  .agents/plugins/        Local repository marketplace
-  test/                   Filesystem and CLI integration tests
-  .github/workflows/      Windows, Linux, and macOS CI matrix
-```
+## Tested, with the limits visible
 
-## Development
+**25 installer tests passed across Windows, Linux, and macOS on Node.js 22 and 24.** [View the verified run →](https://github.com/geevarghesekthomas84-sys/gg/actions/runs/47901144364)
 
-```powershell
+| Check | Result |
+| :--- | :--- |
+| Install, update, uninstall, previews, and conflict handling | Passed |
+| Shared host ownership and older-state migration | Passed |
+| Claude Code CLI · load `gg-plan` and produce a source-grounded plan | Passed |
+| Codex CLI · complete planning smoke test | Blocked by the local execution runtime |
+| Antigravity CLI · live skill discovery | Unverified; test did not respond |
+| Graphical IDE discovery and native plugin loading | Not yet verified |
+
+[Verification notes →](docs/verification.md) · [Security and reporting →](SECURITY.md)
+
+## Make it yours
+
+Edit the canonical workflows in `skills/`, then install them into your project. The source is small and has no npm dependencies.
+
+```sh
 node scripts/validate.mjs
 node --test
 ```
 
-These commands require no downloaded dependencies. CI is configured for Node.js
-22 and 24 on Windows, Linux, and macOS. A configured matrix is not a claim that
-those remote jobs have already passed. See [verification notes](docs/verification.md).
+| Explore | Start here |
+| :--- | :--- |
+| Add or improve a skill | [Contributing guide](CONTRIBUTING.md) |
+| Understand installation | [Installer reference](docs/installer.md) |
+| Configure your editor | [IDE setup guide](docs/ide-setup.md) |
+| Adapt the project instructions | [Starter template](templates/AGENTS.md) |
+| Publish your own copy | [Publishing guide](docs/publishing.md) |
 
-The installer rolls back completed writes after synchronous errors where possible.
-It rejects symbolic links, junctions, hardlinked destination files, and ownership
-paths outside its supported layout. It is designed for a local project with one
-installer process at a time, not adversarial concurrent filesystem changes or
-crash-safe transactions. See [security and reporting](SECURITY.md).
+---
 
-## Publish your copy
-
-The source is ready for a repository named `gg`. See the
-[GitHub publishing guide](docs/publishing.md) for creating the remote and pushing.
-The package is marked private to prevent accidental npm publishing; GitHub hosting
-does not require an npm package.
-
-## License
-
-[MIT](LICENSE). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+<p align="center">
+  <strong>Small workflows. Useful habits. Better handoffs.</strong><br><br>
+  Built independently, inspired by <a href="https://github.com/affaan-m/ECC">ECC</a>.<br>
+  Original workflows and installer code. Not affiliated with OpenAI or ECC.<br><br>
+  <a href="LICENSE">MIT licensed</a> &nbsp;·&nbsp; <a href="https://github.com/geevarghesekthomas84-sys/gg/issues">Report an issue</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contribute</a>
+</p>
