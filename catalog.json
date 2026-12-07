@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "core": ["gg-plan", "gg-build", "gg-debug", "gg-review"],
+    "full": ["gg-plan", "gg-build", "gg-debug", "gg-review", "gg-test", "gg-security", "gg-docs", "gg-handoff"]
+  }
+}

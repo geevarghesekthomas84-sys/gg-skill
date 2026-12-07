@@ -1,0 +1,13 @@
+{
+  "name": "gg",
+  "interface": { "displayName": "gg" },
+  "plugins": [
+    {
+      "name": "gg",
+      "version": "0.2.0",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

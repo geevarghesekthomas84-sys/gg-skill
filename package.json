@@ -1,0 +1,14 @@
+{
+  "name": "gg-codex-toolkit",
+  "version": "0.2.0",
+  "private": true,
+  "description": "gg — reusable engineering workflows for Codex, Antigravity, and Claude Code",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "check": "node scripts/validate.mjs && node --test"
+  }
+}

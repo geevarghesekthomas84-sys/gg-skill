@@ -1,0 +1,51 @@
+# Verification scope
+
+Version 0.2.0: all 25 integration tests passed locally on Windows with Node.js
+26.13.1. The new cases cover all-host installation, shared-file ownership,
+host-specific uninstall, v1 migration, cross-host conflicts, and CLI host selection.
+Catalog, skill metadata, and plugin reference validation also passed. Live IDE
+GUI discovery in the IDEs remains unverified. See the live CLI checks below.
+
+## Live CLI checks
+
+On December 8, 2026, the full profile was installed into an existing Snake project
+for all three hosts. The installed-file doctor passed for all 16 copied skill files.
+Claude Code successfully loaded `gg-plan` from its project skill directory and
+returned a source-grounded high-score implementation plan without implementing it.
+The test restricted the available tools to file reading and skill invocation.
+
+Codex recognized the requested skill but could not inspect source files because
+its configured execution runtime reported that a registered Core launch requires
+an installed app. Its resulting plan was provisional, so this is not a successful
+end-to-end runtime check. CLI results do not establish the graphical IDE behavior.
+
+Initial local verification on December 8, 2026: all 16 integration tests passed
+on Windows with Node.js 26.13.1, the catalog/plugin validator passed, and all
+eight skills passed the Codex skill-creator metadata validator. Junction tests
+required execution outside the restricted filesystem sandbox.
+
+The repository includes an executable metadata validator and integration tests for
+the copied-skill installer. Run both from the root:
+
+```powershell
+node scripts/validate.mjs
+node --test
+```
+
+The test suite exercises previews, repeat installs, profile expansion, conflicts,
+preservation of edited files, missing-file repair, ownership-path validation,
+symlink/junction rejection, hardlink rejection, updates, rollback on write errors,
+and CLI exit status with paths containing spaces.
+
+The GitHub Actions matrix is configured for Node.js 22 and 24 across Windows,
+Linux, and macOS. Its results are established only after the workflow runs on
+GitHub. Local test results do not establish every platform's behavior.
+
+Plugin manifests are checked for version alignment and source references. Native
+plugin loading, model-driven workflow quality, and user account configuration are
+separate runtime checks. The initial build does not claim those were evaluated.
+
+To evaluate a workflow, install into a disposable sample repository, invoke its
+name with a realistic task, and compare the resulting behavior with the request.
+For example, ask `$gg-review` to review a known regression without fixing it, or
+ask `$gg-debug` for a diagnosis-only investigation and confirm it remains read-only.

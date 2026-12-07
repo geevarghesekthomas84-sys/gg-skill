@@ -1,0 +1,8 @@
+{
+  "name": "gg",
+  "version": "0.2.0",
+  "description": "Eight focused engineering workflows for Codex: planning, building, debugging, review, testing, security, docs, and handoffs.",
+  "author": { "name": "gg" },
+  "license": "MIT",
+  "skills": "./skills/"
+}
