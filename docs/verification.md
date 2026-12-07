@@ -19,6 +19,10 @@ its configured execution runtime reported that a registered Core launch requires
 an installed app. Its resulting plan was provisional, so this is not a successful
 end-to-end runtime check. CLI results do not establish the graphical IDE behavior.
 
+Antigravity's planning-mode CLI test produced no output and was stopped after
+waiting beyond the requested 90-second response timeout. Its live skill discovery
+remains unverified; installed paths and file hashes passed the local doctor check.
+
 Initial local verification on December 8, 2026: all 16 integration tests passed
 on Windows with Node.js 26.13.1, the catalog/plugin validator passed, and all
 eight skills passed the Codex skill-creator metadata validator. Junction tests
@@ -42,8 +46,8 @@ Linux, and macOS. Its results are established only after the workflow runs on
 GitHub. Local test results do not establish every platform's behavior.
 
 Plugin manifests are checked for version alignment and source references. Native
-plugin loading, model-driven workflow quality, and user account configuration are
-separate runtime checks. The initial build does not claim those were evaluated.
+plugin loading and user account configuration are separate runtime checks. One
+successful Claude planning task is a smoke check, not a comprehensive skill evaluation.
 
 To evaluate a workflow, install into a disposable sample repository, invoke its
 name with a realistic task, and compare the resulting behavior with the request.
