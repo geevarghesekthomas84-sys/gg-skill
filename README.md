@@ -77,6 +77,11 @@ The installer tracks ownership across hosts, refuses to overwrite unowned or mod
 
 The 500-skill catalog and all 25 installer tests passed on Windows, Linux, and macOS with Node.js 22 and 24. [View the CI run](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47982819949). These checks verify packaging and installation, not the quality of every agent response. Live IDE discovery remains a separate check; see [verification notes](docs/verification.md).
 
+We have started [reproducible live skill checks](evals/README.md) with a planning
+case and a tenant-access review case. The first Claude Code runs passed; Codex
+hit a local tool-launch failure and Antigravity timed out. See the
+[initial results](evals/results-2026-12-08.md) before treating the hosts as equivalent.
+
 ```sh
 node scripts/build-catalog.mjs --check
 node scripts/validate.mjs
