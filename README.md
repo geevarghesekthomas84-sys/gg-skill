@@ -3,11 +3,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/geevarghesekthomas84-sys/gg-skill/actions/workflows/ci.yml"><img src="https://github.com/geevarghesekthomas84-sys/gg-skill/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  &nbsp; <code>v0.3.0</code> &nbsp; <code>Node.js 22+</code> &nbsp; <a href="LICENSE">MIT license</a>
-</p>
-
-<p align="center">
   <strong>A shared engineering toolkit for your coding agents.</strong><br>
   500 focused skills. Plain Markdown. Install only what you need.
 </p>
