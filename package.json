@@ -1,6 +1,6 @@
 {
   "name": "gg-skill",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "gg-skill — reusable engineering workflows for Codex, Antigravity, and Claude Code",
   "type": "module",
@@ -8,7 +8,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
-    "validate": "node scripts/validate.mjs",
-    "check": "node scripts/validate.mjs && node --test"
+    "generate": "node scripts/build-catalog.mjs",
+    "validate": "node scripts/build-catalog.mjs --check && node scripts/validate.mjs",
+    "check": "node scripts/build-catalog.mjs --check && node scripts/validate.mjs && node --test"
   }
 }

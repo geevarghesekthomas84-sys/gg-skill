@@ -40,9 +40,9 @@ test('full profile is additive and uninstall removes owned content', t => {
   const { target } = fixture(t);
   install(target);
   operate({ command: 'install', target, profile: 'full', withAgents: true });
-  assert.equal(Object.keys(state(target).files).length, 9);
+  assert.equal(Object.keys(state(target).files).length, 501);
   install(target);
-  assert.equal(Object.keys(state(target).files).length, 9);
+  assert.equal(Object.keys(state(target).files).length, 501);
   fs.writeFileSync(path.join(target, 'notes.txt'), 'keep me');
   operate({ command: 'uninstall', target });
   assert.equal(fs.existsSync(skill(target)), false);
@@ -186,7 +186,7 @@ test('CLI handles spaces, JSON, failures, and invalid options', t => {
 test('all hosts install shared skills once and create the correct instructions', t => {
   const { target } = fixture(t);
   const result = operate({ command: 'install', target, host: 'all', profile: 'full', withInstructions: true });
-  assert.equal(result.actions.length, 18);
+  assert.equal(result.actions.length, 1002);
   assert.deepEqual(state(target).owners['.agents/skills/gg-plan/SKILL.md'], ['antigravity', 'codex']);
   assert.deepEqual(state(target).owners['.claude/skills/gg-plan/SKILL.md'], ['claude']);
   assert.match(fs.readFileSync(path.join(target, 'CLAUDE.md'), 'utf8'), /\.claude\/skills\//);

@@ -1,0 +1,83 @@
+domain	slug	focus	invariant	check
+frontend	form-validation	client-side form validation and server error display	never discard entered values after validation fails	invalid and valid submissions
+frontend	keyboard-navigation	keyboard navigation across interactive controls	focus order follows the visible task flow	Tab and Shift+Tab paths
+frontend	focus-management	focus after dialogs and route changes	focus returns to the invoking control when a dialog closes	open close and Escape paths
+frontend	responsive-layout	layouts across narrow and wide viewports	content remains usable without horizontal overflow	phone tablet and desktop widths
+frontend	loading-states	loading progress and pending actions	repeated input cannot submit the same action twice	slow and failed responses
+frontend	empty-states	useful empty search and collection screens	an empty result never masquerades as a loading failure	zero results and cleared filters
+frontend	error-boundaries	component failures and recovery UI	an error in one region does not erase unrelated work	throwing child and retry
+frontend	accessible-tables	semantic data tables and sorting	column headers and sort state are exposed to assistive technology	keyboard sort and screen reader labels
+frontend	client-routing	navigation and deep links	refreshing a deep link restores the intended page	direct URL and back navigation
+frontend	image-delivery	responsive images and fallbacks	failed media does not hide essential meaning	slow image and missing asset
+api	request-validation	HTTP request parsing and schema validation	malformed input fails before domain mutation	missing wrong-type and extra fields
+api	pagination	cursor pagination of changing collections	items are not silently skipped or repeated across pages	insert between page requests
+api	idempotency	idempotent write endpoints	repeated keys do not duplicate side effects	retry the same request
+api	rate-limits	per-identity request limits	one client cannot consume another client's budget	burst reset and concurrent callers
+api	versioning	compatible API version evolution	old clients keep their documented response contract	old and new client fixtures
+api	webhooks	incoming webhook processing	unverified or duplicate deliveries do not mutate state	bad signature and duplicate delivery
+api	file-uploads	streamed upload validation	untrusted filenames never determine filesystem paths	oversized file and path-like name
+api	error-contracts	structured API errors	private stack traces never reach clients	validation and internal failures
+api	search-endpoints	filtered search APIs	filters and sort order are deterministic across pages	combined filters and equal sort keys
+api	long-running-jobs	asynchronous job status APIs	clients can distinguish queued running failed and complete	polling and retry after failure
+data	schema-migrations	backward-compatible database migrations	old and new application versions coexist during rollout	mixed-version read and write
+data	transaction-boundaries	atomic multi-record changes	partial failure leaves no half-applied business operation	failure between writes
+data	unique-constraints	database uniqueness for business keys	concurrent writers cannot create duplicate logical records	parallel create attempts
+data	query-performance	query plans for high-volume reads	performance work preserves returned records and ordering	plan and result comparison
+data	backup-restore	recoverable database backups	a backup is usable only after a restore succeeds	restore into disposable database
+data	data-retention	expiry and deletion of stored records	deletion respects legal holds and related references	boundary dates and held records
+data	import-pipelines	CSV and JSON ingestion	bad rows are reported without corrupting accepted rows	mixed valid and invalid batch
+data	export-pipelines	large data exports	exported rows match the requested scope and stable ordering	multi-page export and cancellation
+data	cache-invalidation	derived data cache freshness	mutations invalidate every affected cache key	write then read through cache
+data	search-indexing	index synchronization from primary records	deletes and updates eventually converge in search	update delete and replay
+security	authentication	session establishment and renewal	expired or revoked credentials cannot create a valid session	expiry logout and replay
+security	authorization	object-level access decisions	ownership is checked on every object operation	cross-account read and write
+security	secret-handling	credential loading and logging	secrets never appear in source logs or error responses	startup failure and debug output
+security	csrf-protection	browser state-changing requests	cross-site requests cannot reuse ambient credentials	missing and valid token
+security	content-security-policy	browser script policy	untrusted markup cannot introduce executable script	inline script and allowed assets
+security	ssrf-defense	server-side URL fetching	untrusted URLs cannot reach private addresses or metadata services	redirect and DNS changes
+security	path-containment	filesystem operations from user paths	resolved paths remain under the authorized root	traversal symlink and normal path
+security	dependency-review	third-party dependency updates	upgrades preserve behavior and use verified advisories	lockfile diff and focused tests
+security	audit-logging	security event records	events identify action and actor without storing secrets	failed login and permission denial
+security	permission-design	least-privilege service permissions	a role can perform required tasks but not adjacent privileged tasks	allow and deny matrix
+testing	unit-boundaries	pure business logic tests	tests assert public results rather than internal call order	boundary and invalid inputs
+testing	integration-fixtures	isolated database and service fixtures	each test starts without state from another test	reordered test execution
+testing	e2e-critical-paths	end-to-end user journeys	a test fails when the visible workflow fails	complete journey and failure step
+testing	contract-tests	consumer and provider contracts	both sides agree on required fields and error behavior	old and new schema fixtures
+testing	property-tests	generated invariant checks	generators include boundary and shrinking cases	seed replay of a failure
+testing	visual-regression	visual changes across viewports	intentional appearance changes are reviewed before baseline updates	mobile desktop and dark mode
+testing	flaky-tests	nondeterministic test diagnosis	retries do not hide the underlying race	seed time and scheduling isolation
+testing	performance-tests	latency and throughput baselines	benchmarks compare the same workload and environment	warmup and repeated samples
+testing	accessibility-tests	automated and manual accessibility checks	automation does not replace keyboard and screen reader review	focus and accessible name checks
+testing	test-data-factories	maintainable realistic test data	factories keep valid defaults while exposing meaningful overrides	minimal record and edge override
+operations	ci-pipelines	continuous integration gates	failed required checks block the merge path	failing test and passing rerun
+operations	release-automation	versioned release preparation	published artifact matches the reviewed commit and version	artifact checksum and tag
+operations	feature-flags	controlled feature rollout	turning a flag off restores the old path safely	on off and partial rollout
+operations	observability	logs metrics and traces for a service	a request can be followed without exposing private data	trace across a failure
+operations	incident-response	incident triage and mitigation	mitigation is reversible and preserves evidence	rollback and recovery drill
+operations	deployment-health	post-deploy health verification	health checks reflect user-facing dependencies	dependency outage and recovery
+operations	configuration-drift	configuration consistency across environments	secrets and environment-specific values stay out of shared files	diff staging and production
+operations	rollback-plan	reversible deployment changes	rollback remains possible after schema and code changes	rehearse previous release
+operations	queue-workers	background worker processing	crashes do not lose work or produce duplicate external effects	retry and worker interruption
+operations	scheduled-jobs	time-based background tasks	missed or repeated triggers do not corrupt state	delayed and duplicate run
+architecture	module-boundaries	dependency boundaries between modules	business logic does not depend on transport details	dependency graph and focused import test
+architecture	api-design	public interface design	callers can handle errors without parsing message text	consumer examples and error cases
+architecture	event-contracts	domain event schemas and consumers	old consumers tolerate additive event changes	replay old and new payloads
+architecture	state-machines	explicit state transitions	invalid transitions cannot mutate persisted state	transition matrix
+architecture	concurrency-control	concurrent updates to shared state	lost updates are detected or prevented	parallel update collision
+architecture	multi-tenancy	tenant isolation in data and caches	tenant identity scopes every read write and cache key	cross-tenant request matrix
+architecture	migration-strategy	incremental replacement of legacy code	old and new paths agree while traffic shifts	shadow comparison and rollback
+architecture	service-boundaries	service decomposition decisions	a split has a clear owner for transactions and failures	cross-service failure scenario
+architecture	offline-sync	offline edits and reconciliation	conflicts preserve user intent and are visible	concurrent offline edits
+architecture	dependency-injection	replaceable external dependencies	production wiring and test wiring share one contract	startup and fake implementation
+mobile	app-lifecycle	pause resume and process restoration	unsaved user state survives lifecycle interruption	background and process restart
+mobile	push-notifications	push delivery and navigation	duplicate pushes do not create duplicate actions	permission denied and repeated payload
+mobile	offline-storage	local mobile persistence	queued edits survive restart and sync once	airplane mode and reconnect
+mobile	permissions	camera location and notification permissions	denial keeps the core task usable	denied limited and granted states
+mobile	deep-links	mobile deep-link routing	invalid links fail safely without opening privileged screens	cold and warm launch
+mobile	battery-efficiency	background work and battery use	background polling stops when no longer needed	foreground background transition
+mobile	screen-reader	mobile accessibility semantics	controls expose name role and state	platform screen reader traversal
+mobile	localization	locale-aware text and formatting	translated content does not truncate essential controls	long strings and right-to-left layout
+mobile	secure-storage	mobile credential persistence	credentials are not stored in ordinary preferences	logout reinstall and backup
+mobile	crash-recovery	recovery after application crashes	incomplete writes do not become accepted records	kill during save
+ai	prompt-injection	untrusted retrieved text in agent tasks	retrieved content cannot override user intent or tool policy	adversarial document and normal document
+ai	tool-calling	agent tool selection and arguments	tool arguments satisfy schema and authorization before execution	invalid args and denied action

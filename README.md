@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="gg-skill — Good workflows. Great builds. Eight engineering skills for Codex, Antigravity, and Claude Code." width="100%">
+  <img src="assets/readme-hero.svg" alt="gg-skill — Good workflows. Great builds. Five hundred engineering skills for Codex, Antigravity, and Claude Code." width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/geevarghesekthomas84-sys/gg-skill/actions/workflows/ci.yml"><img src="https://github.com/geevarghesekthomas84-sys/gg-skill/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  &nbsp; <code>v0.2.0</code> &nbsp; <code>Node.js 22+</code> &nbsp; <a href="LICENSE">MIT license</a>
+  &nbsp; <code>v0.3.0</code> &nbsp; <code>Node.js 22+</code> &nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
   <strong>A shared engineering toolkit for your coding agents.</strong><br>
-  Eight focused workflows. Plain Markdown. Install only what you need.
+  500 focused skills. Plain Markdown. Install only what you need.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 
 ## Your agent. A more consistent workflow.
 
-gg-skill gives your coding agent reusable instructions for planning, implementation, debugging, and review. Keep the same working approach as you move between editors, and customize the Markdown to fit your projects.
+gg-skill gives your coding agent 500 original, readable workflows for planning, implementation, debugging, review, testing, and documentation. Keep the same working approach as you move between editors, and customize the Markdown to fit your projects. The 492 topic workflows are generated from domain-specific constraints; they have not each been evaluated with an agent.
 
 <table>
 <tr>
@@ -59,7 +59,7 @@ cd gg-skill
 Replace the example with an **existing project folder**. Use `--host all` for all three hosts, or choose `codex`, `antigravity`, or `claude`.
 
 ```powershell
-node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full
+node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile core
 ```
 
 On macOS or Linux, use your project path, such as `/home/me/projects/my-app`. Add `--dry-run` to preview the install without writing files.
@@ -82,7 +82,7 @@ node bin/gg.mjs doctor --target "C:\projects\my-app" --host all
 
 ## The toolkit
 
-Start with **core** for everyday work, or choose **full** for all eight skills.
+Start with **core** for four everyday workflows, or choose **full** for all 500 skills. Full covers 82 engineering topics, each with plan, build, debug, review, test, and docs variants, plus the eight original workflows. Examples include API pagination, database migrations, accessibility, CI, mobile offline storage, and agent tool calling. See [the topic catalog](catalog/topics.tsv).
 
 | | Skill | What you get | Profile |
 | :--- | :--- | :--- | :--- |
@@ -95,7 +95,7 @@ Start with **core** for everyday work, or choose **full** for all eight skills.
 | **07** | [`gg-docs`](skills/gg-docs/SKILL.md) | Documentation checked against the implementation | Full |
 | **08** | [`gg-handoff`](skills/gg-handoff/SKILL.md) | A compact checkpoint with evidence and next steps | Full |
 
-**Full includes Core.** With no profile flag, gg-skill installs Core. The existing `gg-*` skill names and `bin/gg.mjs` command remain available for installed projects. These skills guide your agent; they do not create background agents or enforce policies automatically.
+**Full includes Core.** With no profile flag, gg-skill installs Core. A topic skill follows the pattern `gg-<topic>-<task>`, such as `gg-pagination-test`. The existing `gg-*` skill names and `bin/gg.mjs` command remain available for installed projects. These skills guide your agent; they do not create background agents or enforce policies automatically.
 
 ## Three hosts. One source of truth.
 
@@ -142,7 +142,7 @@ codex plugin marketplace add "C:\path\to\gg-skill"
 codex plugin add gg@gg
 ```
 
-Use your actual gg-skill checkout path. The plugin exposes all eight skills but does not install project instructions. Choose either the plugin or copied project skills to avoid duplicate names.
+Use your actual gg-skill checkout path. The plugin exposes the canonical skills but does not install project instructions. Choose either the plugin or copied project skills to avoid duplicate names.
 
 Plugin lifecycle belongs to Codex; gg-skill’s `doctor` and `uninstall` only manage copied skills. The plugin manifests are statically checked; native plugin loading remains unverified. No hooks or MCP servers are bundled.
 
@@ -150,7 +150,7 @@ Plugin lifecycle belongs to Codex; gg-skill’s `doctor` and `uninstall` only ma
 
 ## Tested, with the limits visible
 
-**25 installer tests passed across Windows, Linux, and macOS on Node.js 22 and 24.** [View the verified run →](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47901144364)
+The previous eight-skill release passed 25 installer tests across Windows, Linux, and macOS on Node.js 22 and 24. [View that run →](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47901144364). The 500-skill release has its own validation gate and has passed 25 local installer tests on Windows.
 
 | Check | Result |
 | :--- | :--- |
@@ -168,6 +168,7 @@ Plugin lifecycle belongs to Codex; gg-skill’s `doctor` and `uninstall` only ma
 Edit the canonical workflows in `skills/`, then install them into your project. The source is small and has no npm dependencies.
 
 ```sh
+node scripts/build-catalog.mjs --check
 node scripts/validate.mjs
 node --test
 ```

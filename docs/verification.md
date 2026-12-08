@@ -1,5 +1,11 @@
 # Verification scope
 
+Version 0.3.0 expands the catalog to exactly 500 skills. Local Windows validation
+and all 25 installer tests passed. The 492 generated topic skills have distinct
+domain constraints and checks, but metadata and filesystem tests do not establish
+the quality of every agent response. Representative agent evaluations and the
+remote CI matrix remain separate checks.
+
 Version 0.2.0: all 25 integration tests passed locally on Windows with Node.js
 26.13.1. The new cases cover all-host installation, shared-file ownership,
 host-specific uninstall, v1 migration, cross-host conflicts, and CLI host selection.

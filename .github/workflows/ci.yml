@@ -18,5 +18,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - run: node scripts/build-catalog.mjs --check
       - run: node scripts/validate.mjs
       - run: node --test

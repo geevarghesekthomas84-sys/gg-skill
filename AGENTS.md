@@ -8,6 +8,7 @@ and Claude Code into a chosen project.
 - `src/installer.mjs` owns file lifecycle; `bin/gg.mjs` owns command-line parsing.
 - `src/hosts.mjs` maps host paths. Codex and Antigravity share files: preserve them until the last registered owner uninstalls.
 - Keep canonical workflows in `skills/`. Do not edit installed copies to change the distribution.
+- Generated topic workflows come from `catalog/topics.tsv` and `scripts/build-catalog.mjs`. Edit the source and regenerate; the check mode must stay clean.
 - Installer changes must preserve user edits, reject paths outside the target, and keep dry runs free of writes.
 - Test changes to ownership, uninstall, conflicts, and path handling with real temporary files.
 - Document new CLI behavior in README.md. Do not claim a platform has passed until it has been tested.
