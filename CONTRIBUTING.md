@@ -13,6 +13,8 @@ The 1,032 topic workflows are generated from 172 records in `catalog/topics.tsv`
 six task modes in `scripts/build-catalog.mjs`. Edit those sources and run
 `npm run generate` before validation. The eight original workflows remain hand-written.
 Domain profiles are generated from each topic's `domain` field and include core.
+Each skill must explain its purpose, decision criteria, actionable steps, and
+completion evidence. Keep topic constraints concrete; length alone is not quality.
 
 The installer currently supports instruction-only skills containing `SKILL.md`.
 Adding scripts, references, or UI metadata requires extending its file ownership

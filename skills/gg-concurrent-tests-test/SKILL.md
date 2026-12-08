@@ -5,6 +5,25 @@ description: Use when adding or evaluating automated tests for race and interlea
 
 # Test race and interleaving regression tests
 
-Identify the public behavior of race and interleaving regression tests and the project's actual test runner. Build cases that can fail when this invariant breaks: the test fails for the harmful interleaving. Include parallel writes and lock contention, a normal case, and a relevant failure boundary.
+## What this skill does
 
-Use fixtures that isolate external state. Assert observable results rather than private call order. When fixing a regression, confirm the test detects the prior behavior where practical. Run the new tests and related suite; report results and untested environments.
+Create tests that detect a meaningful failure in race and interleaving regression tests.
+
+## How to think
+
+Assert public behavior rather than private call order. A useful test must fail when the test fails for the harmful interleaving breaks. Choose the observable contract and the lowest layer that can detect a broken result. Control time, randomness, and external state when relevant.
+
+## Workflow
+
+1. Identify the behavior contract, existing test runner, fixtures, and the lowest layer that can observe the result.
+2. Choose a normal case, a boundary or failure case, and parallel writes and lock contention; state what each case proves.
+3. Build isolated fixtures and control external state. Where practical, confirm a regression test fails against the previous behavior.
+4. Run the new tests and related suite. Investigate flaky dependencies instead of masking failures with retries.
+
+## Done when
+
+The tests detect violations of the test fails for the harmful interleaving and pass for the intended behavior.
+
+## What to deliver
+
+Report cases covered, test commands and results, and behavior or environments still untested.

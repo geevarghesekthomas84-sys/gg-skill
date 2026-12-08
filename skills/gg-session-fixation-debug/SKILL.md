@@ -5,6 +5,25 @@ description: Use when diagnosing an error or regression in session ID rotation a
 
 # Debug session ID rotation at authentication
 
-Capture expected and actual behavior for session ID rotation at authentication. Reproduce the failure with the smallest safe case, then follow the value or state to the first incorrect boundary. Distinguish root cause from downstream symptoms.
+## What this skill does
 
-Test hypotheses against this invariant: pre-login session IDs cannot become authenticated. Include login from an existing session in the reproducer when relevant. If the user asked only for diagnosis, report evidence and a correction direction. If they asked for a fix, make the narrow change and rerun the reproducer and neighboring behavior.
+Locate the first incorrect boundary in session ID rotation at authentication and fix it when the user requested a fix.
+
+## How to think
+
+Distinguish observed facts from hypotheses. A downstream error may be a symptom; find the first point where this rule stops holding: pre-login session IDs cannot become authenticated. Identify the trusted actor, untrusted input, protected resource, and enforcement point. Check both a denied case and a legitimate case.
+
+## Workflow
+
+1. Capture expected and actual behavior, the triggering input, versions, and a small reproducible case.
+2. Trace the relevant value or state through session ID rotation at authentication. Compare a passing path with the failing path and inspect the first divergence.
+3. Test the leading hypothesis with a focused observation; include login from an existing session when it can discriminate causes. Avoid repeating an experiment that adds no evidence.
+4. If fixing, change the cause at its owning boundary, add a regression check, and rerun the reproducer plus neighboring behavior.
+
+## Done when
+
+The evidence shows why the rule failed (pre-login session IDs cannot become authenticated) and whether the correction restores it.
+
+## What to deliver
+
+Explain the causal chain, correction or proposed correction, commands and results, and remaining uncertainty. Keep diagnosis-only work read-only.

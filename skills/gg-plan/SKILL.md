@@ -5,18 +5,29 @@ description: Turn a requested code change into an implementation plan grounded i
 
 # Plan a change
 
-Read the request, project instructions, entry points, and relevant tests. Trace one
-existing path comparable to the requested behavior before proposing new structure.
+## What this skill does
 
-Separate confirmed facts from assumptions. Clarify only choices that materially
-change the outcome; choose routine implementation details using repository conventions.
-Locate the narrowest useful boundaries: data contract, persistence, business logic,
-and user-facing entry point. Mark migrations and compatibility constraints explicitly.
+Turn a requested change into a plan someone can implement and verify in this repository.
 
-Produce a plan with the intended behavior, affected files or modules, ordered work,
-and observable acceptance checks. Tie each risk to a concrete mitigation or experiment.
-For a small change, a short paragraph is enough. For a large change, make the first
-milestone a usable vertical slice and describe what later milestones depend on.
+## How to think
 
-A planning-only request ends with the plan. If implementation was also requested,
-continue within that scope unless a material unresolved choice prevents progress.
+Separate confirmed code behavior from assumptions. Choose the smallest boundary that
+can own the change, using existing contracts and conventions when they fit. Clarify
+only choices that materially change the outcome.
+
+## Workflow
+
+1. Read the request, project instructions, entry points, and relevant tests. Trace
+   one existing path comparable to the requested behavior.
+2. State the intended behavior. Map affected data, persistence, business logic,
+   callers, and user-facing entry points.
+3. Compare feasible boundaries and choose one. Include migration and compatibility
+   work only where current code requires it.
+4. Order implementation steps and add observable acceptance checks. Tie each
+   concrete risk to a mitigation or experiment.
+
+## Done when
+
+The reader knows where to start, what to change, and how to prove the behavior.
+For a large change, make the first milestone a usable vertical slice. A
+planning-only request ends with the plan; continue implementing when requested.

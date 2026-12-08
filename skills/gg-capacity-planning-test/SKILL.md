@@ -5,6 +5,25 @@ description: Use when adding or evaluating automated tests for resource sizing f
 
 # Test resource sizing for expected traffic
 
-Identify the public behavior of resource sizing for expected traffic and the project's actual test runner. Build cases that can fail when this invariant breaks: capacity estimates include peak load and failure headroom. Include peak replay and single-node loss, a normal case, and a relevant failure boundary.
+## What this skill does
 
-Use fixtures that isolate external state. Assert observable results rather than private call order. When fixing a regression, confirm the test detects the prior behavior where practical. Run the new tests and related suite; report results and untested environments.
+Create tests that detect a meaningful failure in resource sizing for expected traffic.
+
+## How to think
+
+Assert public behavior rather than private call order. A useful test must fail when capacity estimates include peak load and failure headroom breaks. Separate desired state from observed production state. Prefer reversible changes and a concrete signal that users have recovered.
+
+## Workflow
+
+1. Identify the behavior contract, existing test runner, fixtures, and the lowest layer that can observe the result.
+2. Choose a normal case, a boundary or failure case, and peak replay and single-node loss; state what each case proves.
+3. Build isolated fixtures and control external state. Where practical, confirm a regression test fails against the previous behavior.
+4. Run the new tests and related suite. Investigate flaky dependencies instead of masking failures with retries.
+
+## Done when
+
+The tests detect violations of capacity estimates include peak load and failure headroom and pass for the intended behavior.
+
+## What to deliver
+
+Report cases covered, test commands and results, and behavior or environments still untested.

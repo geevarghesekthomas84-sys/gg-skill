@@ -5,6 +5,25 @@ description: Use when the user requests a design or implementation plan for mobi
 
 # Plan mobile accessibility semantics
 
-Inspect the existing entry points, contracts, and tests for mobile accessibility semantics. Identify the current behavior and the smallest boundary that can own the change. Map affected callers and stored data before choosing an interface.
+## What this skill does
 
-Design for this invariant: controls expose name role and state. Explain any compatibility or migration work. Give ordered implementation steps and acceptance criteria that include platform screen reader traversal. A planning-only request ends with a plan; do not edit code unless implementation was also requested.
+Produce a repository-grounded plan for mobile accessibility semantics, without changing code on a planning-only request.
+
+## How to think
+
+Find the smallest boundary that can own the change. Prefer an existing contract or component when it fits. The plan must preserve this invariant: controls expose name role and state. Follow the user task through lifecycle, connectivity, and permission changes. Check what survives interruption or restoration.
+
+## Workflow
+
+1. Read the request, project instructions, entry points, and relevant tests for mobile accessibility semantics. Trace one current path end to end.
+2. Name the intended behavior and affected callers, stored data, interfaces, and user-facing paths. Separate confirmed facts from assumptions.
+3. Compare the viable implementation boundaries and choose the smallest complete one. Include compatibility or migration work only when the current code requires it.
+4. Order the work into executable steps. Include acceptance checks for platform screen reader traversal, a normal path, and the most relevant failure path.
+
+## Done when
+
+A reader can identify where to start, what to change, and how to prove controls expose name role and state.
+
+## What to deliver
+
+Give the chosen approach, affected files or modules, ordered steps, and observable acceptance checks. If implementation was also requested, continue with it.

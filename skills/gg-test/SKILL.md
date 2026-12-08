@@ -5,20 +5,25 @@ description: Add meaningful automated tests or investigate test coverage gaps fo
 
 # Test observable behavior
 
-Identify the public contract and existing test runner. Map the requested behavior
-to normal, boundary, and failure cases. Prioritize paths where a wrong result would
-matter; coverage percentage alone is not evidence of useful assertions.
+## What this skill does
 
-Use the lowest layer that can observe the contract. Prefer real local components
-for interactions under test, with explicit fakes at external network, time, or
-randomness boundaries. Keep fixtures minimal and isolate filesystem tests in
-temporary directories with cleanup. Do not rely on developer credentials.
+Add tests that detect a meaningful failure in the requested behavior.
 
-For a regression, demonstrate that the test detects the old behavior when practical.
-For a new feature, confirm that failures are due to absent behavior rather than a
-broken setup. Test public results and meaningful invariants, not private call order
-unless order itself is the contract.
+## How to think
 
-Run the added tests and related suite. Report cases covered, actual results, and
-known exclusions. If a test is flaky, investigate its nondeterministic dependency
-instead of masking the failure with broad retries.
+Choose the observable contract and the lowest layer that can verify it. Coverage
+percentage and private call-order assertions alone do not establish correctness.
+
+## Workflow
+
+1. Identify the public behavior, existing runner, and highest-impact failure path.
+2. Choose normal, boundary, and failure cases; state what each case proves.
+3. Use real local components where useful and fakes at external network, time, or
+   randomness boundaries. Isolate temporary files and avoid developer credentials.
+4. For a regression, confirm the test detects old behavior when practical. Run the
+   new tests and related suite; investigate flaky dependencies rather than retrying.
+
+## Done when
+
+The tests fail for the wrong behavior and pass for the intended result. Report
+covered cases, commands and results, and meaningful exclusions.

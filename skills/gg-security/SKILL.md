@@ -5,20 +5,28 @@ description: Perform a scoped defensive security review of application code, con
 
 # Review trust boundaries
 
-Identify assets, caller identities, untrusted inputs, and the operations those
-inputs can influence. Trace concrete paths from input to database, filesystem,
-shell, browser output, or network requests. Inspect authentication separately from
-authorization; a valid session does not establish permission for a particular object.
+## What this skill does
 
-Check parsing, parameterization, output encoding, path containment, secret handling,
-and sensitive logging where the code actually crosses a boundary. For dependencies,
-use available manifest and advisory evidence, stating the tool and time checked.
-Do not label a package vulnerable solely because it is old.
+Review or harden a system the user controls at the trust boundaries that matter.
 
-Use contained local examples to substantiate findings. Avoid live probing outside
-the requested system. Never include secret values in the report; cite their location
-and type. Rank findings by a realistic exploit path and impact, with file evidence,
-confidence, and a correction that preserves intended functionality.
+## How to think
 
-For hardening requests, implement scoped fixes and verify the rejected input plus
-the legitimate path. For audit-only requests, return findings without modifying code.
+Identify actor, asset, untrusted input, and enforcement point. Authentication and
+authorization are separate: a valid session does not grant access to every object.
+Rank risk by a realistic path and impact, not by a checklist label.
+
+## Workflow
+
+1. Map inputs to protected operations: database, filesystem, shell, browser output,
+   and network calls. Trace a concrete path through the relevant boundary.
+2. Inspect the controls that path actually uses: validation, parameterization,
+   encoding, path containment, object access, secrets, and sensitive logging.
+3. Test a contained denied example and a legitimate example. For dependencies,
+   use manifest and advisory evidence; age alone is not a vulnerability.
+4. For hardening, fix the owning boundary and rerun both examples. For audit-only
+   work, return findings without editing code or probing unrelated live systems.
+
+## Done when
+
+Each finding has a trigger, impact, source evidence, confidence, and correction
+that preserves intended use. Report secret locations and types, never their values.

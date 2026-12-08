@@ -5,6 +5,25 @@ description: Use when writing or updating documentation for extensible module in
 
 # Document extensible module interfaces
 
-Identify the reader and the task they need to complete with extensible module interfaces. Verify terminology, commands, defaults, and failure behavior against the implementation. Explain this important constraint in reader-facing language: untrusted plugins receive only declared capabilities.
+## What this skill does
 
-Provide a minimal example and a troubleshooting case covering unsupported hook and denied capability. Link existing project references rather than duplicating whole manuals. Test harmless examples when possible and mark any runtime behavior you could not verify. Update the established documentation location.
+Help the intended reader complete a real task involving extensible module interfaces.
+
+## How to think
+
+Use the implementation as the source of truth. Explain untrusted plugins receive only declared capabilities in reader-facing terms rather than repeating internal code comments. Map owners, contracts, and failure boundaries before introducing an abstraction. Prefer evidence from callers over diagram-only reasoning.
+
+## Workflow
+
+1. Identify the reader, task, existing documentation location, and current implemented behavior.
+2. Verify names, commands, defaults, outputs, and failure behavior for extensible module interfaces against code or executable help.
+3. Write the shortest working path, a minimal example, and recovery guidance covering unsupported hook and denied capability. Link detailed references instead of copying them.
+4. Run harmless examples where possible and check links and paths. Label behavior that could not be verified.
+
+## Done when
+
+A reader can complete the task and understand the constraint untrusted plugins receive only declared capabilities.
+
+## What to deliver
+
+Summarize the documentation change, examples checked, and any environment-dependent claim still unverified.

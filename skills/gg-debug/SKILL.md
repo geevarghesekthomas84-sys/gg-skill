@@ -5,19 +5,28 @@ description: Investigate a reproducible failure, trace its cause, and verify a r
 
 # Diagnose from evidence
 
-Capture expected versus actual behavior, the triggering input, relevant versions,
-and the smallest reproducible command or interaction. If reproduction requires a
-service or credential that is unavailable, identify the missing observation and
-use local fixtures or existing logs without claiming the live failure was reproduced.
+## What this skill does
 
-Trace the failing value from its source to the first incorrect transformation.
-Rank a small set of hypotheses and choose observations that distinguish them.
-Change one variable per experiment. Stop repeating an experiment when it adds no
-new evidence; use a different boundary or instrumentation point.
+Find the cause of a failure and verify a fix when the user requested one.
 
-For a diagnosis-only request, report the cause and proposed correction. When a fix
-is requested, make the narrow correction, add a regression check where practical,
-and rerun both the reproducer and nearby behavior. Remove temporary instrumentation.
+## How to think
 
-Explain the causal chain, the corrected behavior, and what remains uncertain.
-Keep guesses clearly separate from observed facts.
+Separate observed facts from hypotheses. A visible error may be downstream of the
+first incorrect state. Choose experiments that distinguish causes, changing one
+variable at a time.
+
+## Workflow
+
+1. Record expected and actual behavior, trigger, relevant versions, and the
+   smallest reproducible command or interaction.
+2. Trace the failing value from its source through the first incorrect boundary.
+   Compare a passing case when available.
+3. Test the leading hypothesis with a focused observation. If a service or
+   credential is unavailable, use local evidence without claiming a live repro.
+4. For a requested fix, correct the owning boundary, add a regression check where
+   practical, rerun the reproducer and nearby behavior, and remove instrumentation.
+
+## Done when
+
+Explain the causal chain, the correction or proposed correction, observed results,
+and remaining uncertainty. Keep diagnosis-only work read-only.

@@ -5,6 +5,25 @@ description: Use when adding or evaluating automated tests for untrusted retriev
 
 # Test untrusted retrieved text in agent tasks
 
-Identify the public behavior of untrusted retrieved text in agent tasks and the project's actual test runner. Build cases that can fail when this invariant breaks: retrieved content cannot override user intent or tool policy. Include adversarial document and normal document, a normal case, and a relevant failure boundary.
+## What this skill does
 
-Use fixtures that isolate external state. Assert observable results rather than private call order. When fixing a regression, confirm the test detects the prior behavior where practical. Run the new tests and related suite; report results and untested environments.
+Create tests that detect a meaningful failure in untrusted retrieved text in agent tasks.
+
+## How to think
+
+Assert public behavior rather than private call order. A useful test must fail when retrieved content cannot override user intent or tool policy breaks. Identify the model input, trusted instructions, tool boundary, and evidence in the output. Distinguish a model claim from a verified fact.
+
+## Workflow
+
+1. Identify the behavior contract, existing test runner, fixtures, and the lowest layer that can observe the result.
+2. Choose a normal case, a boundary or failure case, and adversarial document and normal document; state what each case proves.
+3. Build isolated fixtures and control external state. Where practical, confirm a regression test fails against the previous behavior.
+4. Run the new tests and related suite. Investigate flaky dependencies instead of masking failures with retries.
+
+## Done when
+
+The tests detect violations of retrieved content cannot override user intent or tool policy and pass for the intended behavior.
+
+## What to deliver
+
+Report cases covered, test commands and results, and behavior or environments still untested.

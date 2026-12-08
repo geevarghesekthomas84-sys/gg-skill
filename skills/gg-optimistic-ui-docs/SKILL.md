@@ -5,6 +5,25 @@ description: Use when writing or updating documentation for immediate UI updates
 
 # Document immediate UI updates before server confirmation
 
-Identify the reader and the task they need to complete with immediate UI updates before server confirmation. Verify terminology, commands, defaults, and failure behavior against the implementation. Explain this important constraint in reader-facing language: a failed mutation restores the correct prior state.
+## What this skill does
 
-Provide a minimal example and a troubleshooting case covering concurrent edits and rejected response. Link existing project references rather than duplicating whole manuals. Test harmless examples when possible and mark any runtime behavior you could not verify. Update the established documentation location.
+Help the intended reader complete a real task involving immediate UI updates before server confirmation.
+
+## How to think
+
+Use the implementation as the source of truth. Explain a failed mutation restores the correct prior state in reader-facing terms rather than repeating internal code comments. Follow the interaction from user input through state changes to rendered feedback. Consider keyboard access and narrow screens where they affect this flow.
+
+## Workflow
+
+1. Identify the reader, task, existing documentation location, and current implemented behavior.
+2. Verify names, commands, defaults, outputs, and failure behavior for immediate UI updates before server confirmation against code or executable help.
+3. Write the shortest working path, a minimal example, and recovery guidance covering concurrent edits and rejected response. Link detailed references instead of copying them.
+4. Run harmless examples where possible and check links and paths. Label behavior that could not be verified.
+
+## Done when
+
+A reader can complete the task and understand the constraint a failed mutation restores the correct prior state.
+
+## What to deliver
+
+Summarize the documentation change, examples checked, and any environment-dependent claim still unverified.

@@ -5,6 +5,25 @@ description: Use when adding or evaluating automated tests for failover between 
 
 # Test failover between model providers
 
-Identify the public behavior of failover between model providers and the project's actual test runner. Build cases that can fail when this invariant breaks: fallback preserves the task contract and privacy scope. Include provider outage and incompatible output, a normal case, and a relevant failure boundary.
+## What this skill does
 
-Use fixtures that isolate external state. Assert observable results rather than private call order. When fixing a regression, confirm the test detects the prior behavior where practical. Run the new tests and related suite; report results and untested environments.
+Create tests that detect a meaningful failure in failover between model providers.
+
+## How to think
+
+Assert public behavior rather than private call order. A useful test must fail when fallback preserves the task contract and privacy scope breaks. Identify the model input, trusted instructions, tool boundary, and evidence in the output. Distinguish a model claim from a verified fact.
+
+## Workflow
+
+1. Identify the behavior contract, existing test runner, fixtures, and the lowest layer that can observe the result.
+2. Choose a normal case, a boundary or failure case, and provider outage and incompatible output; state what each case proves.
+3. Build isolated fixtures and control external state. Where practical, confirm a regression test fails against the previous behavior.
+4. Run the new tests and related suite. Investigate flaky dependencies instead of masking failures with retries.
+
+## Done when
+
+The tests detect violations of fallback preserves the task contract and privacy scope and pass for the intended behavior.
+
+## What to deliver
+
+Report cases covered, test commands and results, and behavior or environments still untested.

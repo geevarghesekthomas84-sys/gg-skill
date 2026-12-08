@@ -5,6 +5,25 @@ description: Use when adding or evaluating automated tests for post-deploy healt
 
 # Test post-deploy health verification
 
-Identify the public behavior of post-deploy health verification and the project's actual test runner. Build cases that can fail when this invariant breaks: health checks reflect user-facing dependencies. Include dependency outage and recovery, a normal case, and a relevant failure boundary.
+## What this skill does
 
-Use fixtures that isolate external state. Assert observable results rather than private call order. When fixing a regression, confirm the test detects the prior behavior where practical. Run the new tests and related suite; report results and untested environments.
+Create tests that detect a meaningful failure in post-deploy health verification.
+
+## How to think
+
+Assert public behavior rather than private call order. A useful test must fail when health checks reflect user-facing dependencies breaks. Separate desired state from observed production state. Prefer reversible changes and a concrete signal that users have recovered.
+
+## Workflow
+
+1. Identify the behavior contract, existing test runner, fixtures, and the lowest layer that can observe the result.
+2. Choose a normal case, a boundary or failure case, and dependency outage and recovery; state what each case proves.
+3. Build isolated fixtures and control external state. Where practical, confirm a regression test fails against the previous behavior.
+4. Run the new tests and related suite. Investigate flaky dependencies instead of masking failures with retries.
+
+## Done when
+
+The tests detect violations of health checks reflect user-facing dependencies and pass for the intended behavior.
+
+## What to deliver
+
+Report cases covered, test commands and results, and behavior or environments still untested.

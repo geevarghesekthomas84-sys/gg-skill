@@ -5,16 +5,27 @@ description: Produce a compact project handoff or session checkpoint so work can
 
 # Leave a useful checkpoint
 
-Inspect the working tree and recent task evidence. Record the objective, current
-behavior, changed files, decisions that constrain the next step, and unresolved
-questions. Distinguish committed work from local edits and existing user changes.
+## What this skill does
 
-Include exact verification commands and their observed results, plus what was not
-tested. Link the smallest relevant source locations instead of copying large files.
-For unfinished work, identify the next executable action and the evidence it should
-produce. Do not turn a failed attempt into an established fact.
+Leave a checkpoint that lets another person or agent resume work without guessing.
 
-Return the handoff in chat unless the user requests a file or the project already
-has an agreed checkpoint location. When saving a checkpoint, omit credentials,
-private conversation details, and irrelevant logs. A handoff is a record; it does
-not create a background task, scheduler, or automatic memory service.
+## How to think
+
+Treat the handoff as an evidence record. Distinguish committed changes, local
+edits, existing user work, observed results, and unresolved assumptions.
+
+## Workflow
+
+1. Inspect the current objective, working tree, changed files, and relevant
+   decisions. Confirm what behavior is implemented and what remains.
+2. Record exact verification commands, observed results, and coverage limits.
+   Link concise source locations instead of copying large files.
+3. Identify the next executable action, its expected evidence, and any blocker
+   requiring user input or external state.
+4. Return the checkpoint in chat unless a file or established checkpoint location
+   was requested. Omit credentials, private details, and irrelevant logs.
+
+## Done when
+
+The next worker can resume from a concrete action and verify its result. Do not
+present failed attempts as success or create a background task from a handoff.

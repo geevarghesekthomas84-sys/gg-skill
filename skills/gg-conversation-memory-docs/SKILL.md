@@ -5,6 +5,25 @@ description: Use when writing or updating documentation for retention of long-ru
 
 # Document retention of long-running agent context
 
-Identify the reader and the task they need to complete with retention of long-running agent context. Verify terminology, commands, defaults, and failure behavior against the implementation. Explain this important constraint in reader-facing language: stored memory can be corrected or removed.
+## What this skill does
 
-Provide a minimal example and a troubleshooting case covering stale preference and deletion request. Link existing project references rather than duplicating whole manuals. Test harmless examples when possible and mark any runtime behavior you could not verify. Update the established documentation location.
+Help the intended reader complete a real task involving retention of long-running agent context.
+
+## How to think
+
+Use the implementation as the source of truth. Explain stored memory can be corrected or removed in reader-facing terms rather than repeating internal code comments. Identify the model input, trusted instructions, tool boundary, and evidence in the output. Distinguish a model claim from a verified fact.
+
+## Workflow
+
+1. Identify the reader, task, existing documentation location, and current implemented behavior.
+2. Verify names, commands, defaults, outputs, and failure behavior for retention of long-running agent context against code or executable help.
+3. Write the shortest working path, a minimal example, and recovery guidance covering stale preference and deletion request. Link detailed references instead of copying them.
+4. Run harmless examples where possible and check links and paths. Label behavior that could not be verified.
+
+## Done when
+
+A reader can complete the task and understand the constraint stored memory can be corrected or removed.
+
+## What to deliver
+
+Summarize the documentation change, examples checked, and any environment-dependent claim still unverified.

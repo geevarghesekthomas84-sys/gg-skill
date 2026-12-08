@@ -5,6 +5,25 @@ description: Use when implementing a requested change to layouts across narrow a
 
 # Build layouts across narrow and wide viewports
 
-Trace the current path for layouts across narrow and wide viewports from input to observable result. Preserve neighboring contracts and unrelated user edits. Implement a complete, narrow change while maintaining this invariant: content remains usable without horizontal overflow.
+## What this skill does
 
-Cover the relevant normal and failure paths, including phone tablet and desktop widths. Add a regression check at the layer that observes the behavior. Run focused project checks and inspect the final diff. Report what changed, what passed, and what was not exercised. Do not publish or deploy unless requested.
+Implement a complete, narrow change to layouts across narrow and wide viewports in the existing project.
+
+## How to think
+
+Trace input to observable result before editing. Preserve neighboring contracts and unrelated user edits. The change must maintain: content remains usable without horizontal overflow. Follow the interaction from user input through state changes to rendered feedback. Consider keyboard access and narrow screens where they affect this flow.
+
+## Workflow
+
+1. Inspect the working tree, current implementation, callers, tests, and actual project commands.
+2. Make the smallest complete change across the necessary boundaries for layouts across narrow and wide viewports; handle the normal path and the relevant failure path.
+3. Add or update a regression check that would fail if content remains usable without horizontal overflow were broken. Include phone tablet and desktop widths where applicable.
+4. Run focused checks, then relevant broader checks. Inspect the diff for missed callers, unintended edits, and documentation drift.
+
+## Done when
+
+The requested behavior works and a check observes phone tablet and desktop widths or explains why that scenario could not be exercised.
+
+## What to deliver
+
+Report changed behavior, files, checks and results, and remaining limits. Publish or deploy only when the user requested that action.

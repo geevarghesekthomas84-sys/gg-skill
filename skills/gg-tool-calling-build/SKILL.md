@@ -5,6 +5,25 @@ description: Use when implementing a requested change to agent tool selection an
 
 # Build agent tool selection and arguments
 
-Trace the current path for agent tool selection and arguments from input to observable result. Preserve neighboring contracts and unrelated user edits. Implement a complete, narrow change while maintaining this invariant: tool arguments satisfy schema and authorization before execution.
+## What this skill does
 
-Cover the relevant normal and failure paths, including invalid args and denied action. Add a regression check at the layer that observes the behavior. Run focused project checks and inspect the final diff. Report what changed, what passed, and what was not exercised. Do not publish or deploy unless requested.
+Implement a complete, narrow change to agent tool selection and arguments in the existing project.
+
+## How to think
+
+Trace input to observable result before editing. Preserve neighboring contracts and unrelated user edits. The change must maintain: tool arguments satisfy schema and authorization before execution. Identify the model input, trusted instructions, tool boundary, and evidence in the output. Distinguish a model claim from a verified fact.
+
+## Workflow
+
+1. Inspect the working tree, current implementation, callers, tests, and actual project commands.
+2. Make the smallest complete change across the necessary boundaries for agent tool selection and arguments; handle the normal path and the relevant failure path.
+3. Add or update a regression check that would fail if tool arguments satisfy schema and authorization before execution were broken. Include invalid args and denied action where applicable.
+4. Run focused checks, then relevant broader checks. Inspect the diff for missed callers, unintended edits, and documentation drift.
+
+## Done when
+
+The requested behavior works and a check observes invalid args and denied action or explains why that scenario could not be exercised.
+
+## What to deliver
+
+Report changed behavior, files, checks and results, and remaining limits. Publish or deploy only when the user requested that action.

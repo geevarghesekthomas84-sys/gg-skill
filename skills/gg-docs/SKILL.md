@@ -5,18 +5,26 @@ description: Write or update repository documentation from implemented behavior,
 
 # Document the implementation
 
-Start from the intended reader and the task they need to complete. Verify command
-names, defaults, option behavior, environment requirements, and output against code
-or executable help. Separate released capabilities from proposed work.
+## What this skill does
 
-Put the shortest working path first, followed by relevant options and recovery
-steps for likely failures. Use platform-appropriate quoting and clearly identify
-the working directory. Keep credentials as obvious placeholders and avoid implying
-that a sample hostname or GitHub account belongs to the project.
+Write documentation that helps a reader complete a task using implemented behavior.
 
-Test harmless example commands when possible. Check referenced local paths exist.
-Do not run destructive examples or publish external documentation merely to verify
-them. Update the existing documentation structure rather than duplicating guidance.
+## How to think
 
-Report what documentation changed and which examples were verified. Flag any
-instructions dependent on services or environments that were unavailable.
+Treat code and executable help as evidence. Separate released behavior from plans;
+put the shortest working path before optional detail.
+
+## Workflow
+
+1. Identify the reader, task, and existing documentation location.
+2. Verify commands, defaults, environment requirements, and outputs against code
+   or help text. Check referenced paths.
+3. Write a minimal working example, relevant options, and recovery steps for a
+   likely failure. Show working directory and platform-appropriate quoting.
+4. Test harmless examples when possible. Use clear placeholders for credentials
+   and update the established docs rather than duplicating them.
+
+## Done when
+
+A reader can follow the example and understand its limits. Report which examples
+were verified and which depended on unavailable services or environments.

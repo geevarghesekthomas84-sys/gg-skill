@@ -1,5 +1,19 @@
 # Verification scope
 
+Version 0.5.0 rewrites all 1,040 skill files with explicit purpose, reasoning,
+workflow, and completion guidance. The eight core skills were edited directly;
+the 1,032 topic skills were regenerated from mode-specific workflows, nine domain
+lenses, and each topic's distinct focus, invariant, and check. The validator now
+checks these structural requirements for every file. Structure and generated
+distinctness do not prove optimal agent behavior on every task.
+After the rewrite, a fresh Claude Code planning trial loaded the revised
+`gg-plan`, traced the fixture's restart behavior, compared implementation
+boundaries, and gave acceptance checks without editing files. This is a
+representative live check, not a catalog-wide pass rate.
+Antigravity also loaded the revised `gg-authorization-review` from a fresh
+install and reported the fixture's cross-tenant read with a concrete trigger,
+impact, and correction, without editing files.
+
 Version 0.4.0 adds 90 topics and reaches 1,040 skills: 172 topics with six
 workflows each, plus eight core skills. Catalog validation checks all skill files,
 metadata, unique topic slugs, and domain profiles. The added workflows have

@@ -5,6 +5,25 @@ description: Use when diagnosing an error or regression in background worker thr
 
 # Debug background worker throughput tuning
 
-Capture expected and actual behavior for background worker throughput tuning. Reproduce the failure with the smallest safe case, then follow the value or state to the first incorrect boundary. Distinguish root cause from downstream symptoms.
+## What this skill does
 
-Test hypotheses against this invariant: parallelism does not exceed downstream capacity. Include burst queue and slow dependency in the reproducer when relevant. If the user asked only for diagnosis, report evidence and a correction direction. If they asked for a fix, make the narrow change and rerun the reproducer and neighboring behavior.
+Locate the first incorrect boundary in background worker throughput tuning and fix it when the user requested a fix.
+
+## How to think
+
+Distinguish observed facts from hypotheses. A downstream error may be a symptom; find the first point where this rule stops holding: parallelism does not exceed downstream capacity. Separate desired state from observed production state. Prefer reversible changes and a concrete signal that users have recovered.
+
+## Workflow
+
+1. Capture expected and actual behavior, the triggering input, versions, and a small reproducible case.
+2. Trace the relevant value or state through background worker throughput tuning. Compare a passing path with the failing path and inspect the first divergence.
+3. Test the leading hypothesis with a focused observation; include burst queue and slow dependency when it can discriminate causes. Avoid repeating an experiment that adds no evidence.
+4. If fixing, change the cause at its owning boundary, add a regression check, and rerun the reproducer plus neighboring behavior.
+
+## Done when
+
+The evidence shows why the rule failed (parallelism does not exceed downstream capacity) and whether the correction restores it.
+
+## What to deliver
+
+Explain the causal chain, correction or proposed correction, commands and results, and remaining uncertainty. Keep diagnosis-only work read-only.

@@ -25,6 +25,11 @@ for (const name of all) {
   assert.ok(name.length < 64 && !name.includes('--'));
   assert.ok(metadata[2].length <= 1024 && !/[<>]|\[TODO/.test(metadata[2]));
   assert.ok(metadata[3].trim().length > 0);
+  for (const heading of ['What this skill does', 'How to think', 'Workflow', 'Done when']) {
+    assert.ok(metadata[3].includes(`## ${heading}\n`), `${name} is missing ${heading}`);
+  }
+  assert.ok((metadata[3].match(/^\d+\. /gm) ?? []).length >= 4, `${name} needs an actionable flow`);
+  assert.ok(metadata[3].trim().split(/\s+/).length >= 110, `${name} needs substantive guidance`);
 }
 const json = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 const pkg = json('package.json');

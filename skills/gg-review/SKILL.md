@@ -5,20 +5,28 @@ description: Review a code diff for actionable correctness, compatibility, and r
 
 # Review a change
 
-Establish the review scope and comparison base. Read the diff, then surrounding
-callers, contracts, and tests needed to understand changed behavior. For each
-candidate issue, identify the triggering input and observable consequence. Check
-whether the issue is introduced by the change and whether existing guards prevent it.
+## What this skill does
 
-Prioritize data loss, authorization mistakes, incorrect behavior, compatibility
-breaks, and missing tests for concrete failure paths. Do not inflate style preferences
-or hypothetical misuse into blocking bugs. Use a small reproducer when uncertainty
-can be resolved cheaply and without external side effects.
+Review a change for actionable correctness, compatibility, and regression defects.
 
-Return findings ordered by impact. Each finding should include severity, a file
-and line, the trigger, the consequence, and a useful correction direction. Separate
-unverified concerns from confirmed findings. If none are found, say so and explain
-coverage gaps instead of inventing findings. Do not claim the code is bug-free.
+## How to think
 
-Remain read-only unless the user also requested fixes. Do not post comments to a
-remote review automatically; a local review response does not authorize publication.
+Ask which concrete input or state makes the changed code fail. Check whether the
+change introduced it and whether existing guards prevent it. Prefer demonstrated
+impact over style preferences or hypothetical misuse.
+
+## Workflow
+
+1. Establish the comparison base and scope. Read the diff and relevant callers,
+   contracts, and tests.
+2. Trace changed behavior through a normal path and plausible failure paths,
+   prioritizing data loss, authorization, and compatibility.
+3. For each candidate, name its trigger and observable consequence. Use a contained
+   reproducer when it resolves uncertainty cheaply.
+4. Rank confirmed findings by impact; separate uncertainty and coverage gaps.
+
+## Done when
+
+Each finding gives severity, file and line, trigger, consequence, and correction
+direction. If none are confirmed, say what was reviewed without claiming the code
+is bug-free. Stay read-only and do not publish comments unless requested.

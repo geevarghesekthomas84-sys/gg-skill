@@ -5,6 +5,25 @@ description: Use when implementing a requested change to visual changes across v
 
 # Build visual changes across viewports
 
-Trace the current path for visual changes across viewports from input to observable result. Preserve neighboring contracts and unrelated user edits. Implement a complete, narrow change while maintaining this invariant: intentional appearance changes are reviewed before baseline updates.
+## What this skill does
 
-Cover the relevant normal and failure paths, including mobile desktop and dark mode. Add a regression check at the layer that observes the behavior. Run focused project checks and inspect the final diff. Report what changed, what passed, and what was not exercised. Do not publish or deploy unless requested.
+Implement a complete, narrow change to visual changes across viewports in the existing project.
+
+## How to think
+
+Trace input to observable result before editing. Preserve neighboring contracts and unrelated user edits. The change must maintain: intentional appearance changes are reviewed before baseline updates. Choose the observable contract and the lowest layer that can detect a broken result. Control time, randomness, and external state when relevant.
+
+## Workflow
+
+1. Inspect the working tree, current implementation, callers, tests, and actual project commands.
+2. Make the smallest complete change across the necessary boundaries for visual changes across viewports; handle the normal path and the relevant failure path.
+3. Add or update a regression check that would fail if intentional appearance changes are reviewed before baseline updates were broken. Include mobile desktop and dark mode where applicable.
+4. Run focused checks, then relevant broader checks. Inspect the diff for missed callers, unintended edits, and documentation drift.
+
+## Done when
+
+The requested behavior works and a check observes mobile desktop and dark mode or explains why that scenario could not be exercised.
+
+## What to deliver
+
+Report changed behavior, files, checks and results, and remaining limits. Publish or deploy only when the user requested that action.

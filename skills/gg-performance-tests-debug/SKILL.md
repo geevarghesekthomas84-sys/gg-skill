@@ -5,6 +5,25 @@ description: Use when diagnosing an error or regression in latency and throughpu
 
 # Debug latency and throughput baselines
 
-Capture expected and actual behavior for latency and throughput baselines. Reproduce the failure with the smallest safe case, then follow the value or state to the first incorrect boundary. Distinguish root cause from downstream symptoms.
+## What this skill does
 
-Test hypotheses against this invariant: benchmarks compare the same workload and environment. Include warmup and repeated samples in the reproducer when relevant. If the user asked only for diagnosis, report evidence and a correction direction. If they asked for a fix, make the narrow change and rerun the reproducer and neighboring behavior.
+Locate the first incorrect boundary in latency and throughput baselines and fix it when the user requested a fix.
+
+## How to think
+
+Distinguish observed facts from hypotheses. A downstream error may be a symptom; find the first point where this rule stops holding: benchmarks compare the same workload and environment. Choose the observable contract and the lowest layer that can detect a broken result. Control time, randomness, and external state when relevant.
+
+## Workflow
+
+1. Capture expected and actual behavior, the triggering input, versions, and a small reproducible case.
+2. Trace the relevant value or state through latency and throughput baselines. Compare a passing path with the failing path and inspect the first divergence.
+3. Test the leading hypothesis with a focused observation; include warmup and repeated samples when it can discriminate causes. Avoid repeating an experiment that adds no evidence.
+4. If fixing, change the cause at its owning boundary, add a regression check, and rerun the reproducer plus neighboring behavior.
+
+## Done when
+
+The evidence shows why the rule failed (benchmarks compare the same workload and environment) and whether the correction restores it.
+
+## What to deliver
+
+Explain the causal chain, correction or proposed correction, commands and results, and remaining uncertainty. Keep diagnosis-only work read-only.

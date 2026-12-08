@@ -5,6 +5,25 @@ description: Use when writing or updating documentation for end-to-end user jour
 
 # Document end-to-end user journeys
 
-Identify the reader and the task they need to complete with end-to-end user journeys. Verify terminology, commands, defaults, and failure behavior against the implementation. Explain this important constraint in reader-facing language: a test fails when the visible workflow fails.
+## What this skill does
 
-Provide a minimal example and a troubleshooting case covering complete journey and failure step. Link existing project references rather than duplicating whole manuals. Test harmless examples when possible and mark any runtime behavior you could not verify. Update the established documentation location.
+Help the intended reader complete a real task involving end-to-end user journeys.
+
+## How to think
+
+Use the implementation as the source of truth. Explain a test fails when the visible workflow fails in reader-facing terms rather than repeating internal code comments. Choose the observable contract and the lowest layer that can detect a broken result. Control time, randomness, and external state when relevant.
+
+## Workflow
+
+1. Identify the reader, task, existing documentation location, and current implemented behavior.
+2. Verify names, commands, defaults, outputs, and failure behavior for end-to-end user journeys against code or executable help.
+3. Write the shortest working path, a minimal example, and recovery guidance covering complete journey and failure step. Link detailed references instead of copying them.
+4. Run harmless examples where possible and check links and paths. Label behavior that could not be verified.
+
+## Done when
+
+A reader can complete the task and understand the constraint a test fails when the visible workflow fails.
+
+## What to deliver
+
+Summarize the documentation change, examples checked, and any environment-dependent claim still unverified.

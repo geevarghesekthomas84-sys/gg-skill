@@ -61,7 +61,7 @@ node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full
 node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile security
 ```
 
-For example, `gg-pagination-test` checks changing collections, `gg-authorization-review` checks object access, `gg-read-replicas-debug` traces stale reads, and `gg-tool-permissions-review` checks agent action scope. The 1,032 topic skills use topic-specific constraints and checks; each one has not yet been evaluated in a live agent session.
+For example, `gg-pagination-test` checks changing collections, `gg-authorization-review` checks object access, `gg-read-replicas-debug` traces stale reads, and `gg-tool-permissions-review` checks agent action scope. Each skill now states what it does, how to reason about the task, an ordered workflow, and what counts as done. The 1,032 topic skills also include their own constraint and verification case. Individual live evaluation across the whole catalog remains future work.
 
 ### One catalog. Three hosts.
 
@@ -75,7 +75,7 @@ The installer tracks ownership across hosts, refuses to overwrite unowned or mod
 
 ## Built in the open
 
-The 1,040-skill catalog and installer tests are checked on Windows, Linux, and macOS with Node.js 22 and 24. These checks verify packaging and installation, not the quality of every agent response. Live IDE discovery remains a separate check; see [verification notes](docs/verification.md).
+The 1,040-skill catalog, skill structure, and installer tests are checked on Windows, Linux, and macOS with Node.js 22 and 24. These checks verify content structure, packaging, and installation, not the quality of every agent response. Live IDE discovery remains a separate check; see [verification notes](docs/verification.md).
 
 We have started [reproducible live skill checks](evals/README.md) with a planning
 case and a tenant-access review case. Claude Code and Antigravity each passed
