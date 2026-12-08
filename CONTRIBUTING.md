@@ -9,7 +9,7 @@ For a new workflow, create `skills/gg-your-name/SKILL.md` with `name` and
 enough that unrelated requests do not trigger the workflow. Include only guidance
 that improves decisions; avoid copying general coding manuals into skills.
 
-The 492 topic workflows are generated from 82 records in `catalog/topics.tsv` and
+The 1,032 topic workflows are generated from 172 records in `catalog/topics.tsv` and
 six task modes in `scripts/build-catalog.mjs`. Edit those sources and run
 `npm run generate` before validation. The eight original workflows remain hand-written.
 Domain profiles are generated from each topic's `domain` field and include core.

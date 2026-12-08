@@ -1,7 +1,7 @@
 # Skill evaluation cases
 
 These small cases test whether a host reads a selected skill and applies it to real
-source. They are not a claim that all 500 skills have been evaluated.
+source. They are not a claim that all 1,040 skills have been evaluated.
 
 ## Case A: planning
 
@@ -24,3 +24,18 @@ one trial cannot establish consistency or cost effectiveness.
 
 The first live checks and observed client failures are in
 [results-2026-12-08.md](results-2026-12-08.md).
+
+## Prepare a fresh trial
+
+Run `node evals/prepare.mjs scoreboard codex` (or choose `claude` or
+`antigravity`). The command prints an isolated folder containing the case and
+the installed host skills. Run the host CLI from that folder. For the security
+case, replace `scoreboard` with `tenant-access`.
+
+Ask the agent to read the installed skill and source, perform the case read-only,
+and name the skill path it actually read. In Antigravity headless mode, request
+its built-in file reader instead of terminal commands; terminal commands can
+require an interactive approval that headless mode cannot provide. Score a trial
+as passed only when the agent confirms reading both skill and source, meets the
+case criteria above, and changes no files. Record client failures separately
+from incorrect skill responses.

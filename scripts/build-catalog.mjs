@@ -10,7 +10,20 @@ const topics = source.map((line, index) => {
   if (cells.length !== columns.length) throw new Error(`Invalid topic line ${index + 2}`);
   return Object.fromEntries(columns.map((key, i) => [key, cells[i]]));
 });
-if (topics.length !== 82 || new Set(topics.map(t => t.slug)).size !== 82) throw new Error('Expected 82 distinct topics');
+if (topics.length < 167) throw new Error('At least 167 topics are required for 1,000+ skills');
+for (const field of ['slug', 'focus', 'invariant', 'check']) {
+  if (new Set(topics.map(topic => topic[field])).size !== topics.length) {
+    throw new Error(`Duplicate topic ${field}`);
+  }
+}
+for (const [index, topic] of topics.entries()) {
+  if (!/^[a-z][a-z0-9-]*$/.test(topic.domain) || !/^[a-z][a-z0-9-]*$/.test(topic.slug)) {
+    throw new Error(`Invalid domain or slug on topic line ${index + 2}`);
+  }
+  if (['focus', 'invariant', 'check'].some(field => !topic[field]?.trim())) {
+    throw new Error(`Incomplete topic line ${index + 2}`);
+  }
+}
 
 const modes = {
   plan: {

@@ -6,7 +6,7 @@ import { ROOT, catalog } from '../src/installer.mjs';
 const { profiles } = catalog();
 const all = profiles.full;
 assert.ok(all?.length, 'full profile must contain skills');
-assert.equal(all.length, 500, 'full profile must contain exactly 500 skills');
+assert.equal(all.length, 1040, 'full profile must contain exactly 1,040 skills');
 assert.equal(new Set(all).size, all.length, 'skill names must be unique');
 assert.ok(profiles.core?.every(name => all.includes(name)), 'core must be a subset of full');
 for (const [profile, names] of Object.entries(profiles)) {

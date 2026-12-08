@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
-  <title id="title">gg-skill: 500 skills, three coding agents</title>
+  <title id="title">gg-skill: 1,040 skills, three coding agents</title>
   <desc id="desc">Bold dark blue banner showing gg-skill and a set of agent workflow commands.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
@@ -31,9 +31,9 @@
     <path d="M0 54H418" stroke="#3c426f"/>
     <circle cx="26" cy="27" r="5" fill="#a78bfa"/><circle cx="46" cy="27" r="5" fill="#55e6d4"/><circle cx="66" cy="27" r="5" fill="#607095"/>
     <text x="388" y="33" text-anchor="end" fill="#8694bd" font-family="Consolas,monospace" font-size="13">gg-skill / catalog</text>
-    <text x="26" y="113" fill="#a78bfa" font-family="Consolas,monospace" font-size="70" font-weight="700">500</text>
-    <text x="205" y="109" fill="#f6f7ff" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700">SKILLS</text>
-    <text x="205" y="137" fill="#98a8d2" font-family="Consolas,monospace" font-size="15">82 topics · 3 agents</text>
+    <text x="26" y="113" fill="#a78bfa" font-family="Consolas,monospace" font-size="61" font-weight="700">1,040</text>
+    <text x="242" y="109" fill="#f6f7ff" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700">SKILLS</text>
+    <text x="242" y="137" fill="#98a8d2" font-family="Consolas,monospace" font-size="14">172 topics · 3 agents</text>
     <path d="M26 164H391" stroke="#343b67"/>
     <text x="28" y="209" fill="#55e6d4" font-family="Consolas,monospace" font-size="19">$ gg-pagination-test</text>
     <text x="28" y="248" fill="#55e6d4" font-family="Consolas,monospace" font-size="19">$ gg-authorization-review</text>

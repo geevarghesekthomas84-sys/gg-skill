@@ -1,5 +1,15 @@
 # Verification scope
 
+Version 0.4.0 adds 90 topics and reaches 1,040 skills: 172 topics with six
+workflows each, plus eight core skills. Catalog validation checks all skill files,
+metadata, unique topic slugs, and domain profiles. The added workflows have
+distinct focus areas, invariants, and checks; this does not establish that every
+agent response is useful. See [the live evaluation results](../evals/results-2026-12-08.md)
+for the tested cases and client limits.
+Claude Code and Antigravity each passed three read-only trials for the planning
+and tenant-access cases. The Codex CLI could not read files under the local
+Windows execution policy, so its skill behavior remains unscored.
+
 Version 0.3.0 expands the catalog to exactly 500 skills. Local Windows validation
 and all 25 installer tests passed. The 492 generated topic skills have distinct
 domain constraints and checks, but metadata and filesystem tests do not establish

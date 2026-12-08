@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { operate, ROOT } from '../src/installer.mjs';
+import { operate, ROOT, catalog } from '../src/installer.mjs';
 
 function fixture(t) {
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'gg-test-')));
@@ -40,9 +40,9 @@ test('full profile is additive and uninstall removes owned content', t => {
   const { target } = fixture(t);
   install(target);
   operate({ command: 'install', target, profile: 'full', withAgents: true });
-  assert.equal(Object.keys(state(target).files).length, 501);
+  assert.equal(Object.keys(state(target).files).length, catalog().profiles.full.length + 1);
   install(target);
-  assert.equal(Object.keys(state(target).files).length, 501);
+  assert.equal(Object.keys(state(target).files).length, catalog().profiles.full.length + 1);
   fs.writeFileSync(path.join(target, 'notes.txt'), 'keep me');
   operate({ command: 'uninstall', target });
   assert.equal(fs.existsSync(skill(target)), false);
@@ -186,7 +186,7 @@ test('CLI handles spaces, JSON, failures, and invalid options', t => {
 test('all hosts install shared skills once and create the correct instructions', t => {
   const { target } = fixture(t);
   const result = operate({ command: 'install', target, host: 'all', profile: 'full', withInstructions: true });
-  assert.equal(result.actions.length, 1002);
+  assert.equal(result.actions.length, catalog().profiles.full.length * 2 + 2);
   assert.deepEqual(state(target).owners['.agents/skills/gg-plan/SKILL.md'], ['antigravity', 'codex']);
   assert.deepEqual(state(target).owners['.claude/skills/gg-plan/SKILL.md'], ['claude']);
   assert.match(fs.readFileSync(path.join(target, 'CLAUDE.md'), 'utf8'), /\.claude\/skills\//);
@@ -284,7 +284,7 @@ test('host CLI flags install Claude skills and select only that host', t => {
 test('a domain profile installs only its topics plus core', t => {
   const { target } = fixture(t);
   const result = operate({ command: 'install', target, profile: 'security', host: 'codex' });
-  assert.equal(result.actions.length, 64);
+  assert.equal(result.actions.length, catalog().profiles.security.length);
   assert.ok(fs.existsSync(skill(target, 'gg-plan')));
   assert.ok(fs.existsSync(skill(target, 'gg-authorization-review')));
   assert.equal(fs.existsSync(skill(target, 'gg-pagination-test')), false);

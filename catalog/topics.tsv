@@ -81,3 +81,93 @@ mobile	secure-storage	mobile credential persistence	credentials are not stored i
 mobile	crash-recovery	recovery after application crashes	incomplete writes do not become accepted records	kill during save
 ai	prompt-injection	untrusted retrieved text in agent tasks	retrieved content cannot override user intent or tool policy	adversarial document and normal document
 ai	tool-calling	agent tool selection and arguments	tool arguments satisfy schema and authorization before execution	invalid args and denied action
+frontend	form-autosave	draft form persistence across navigation	an older save cannot overwrite a newer draft	rapid edits and offline retry
+frontend	virtualized-lists	long list rendering and scroll restoration	virtualization keeps the focused item reachable	keyboard navigation and variable row heights
+frontend	optimistic-ui	immediate UI updates before server confirmation	a failed mutation restores the correct prior state	concurrent edits and rejected response
+frontend	internationalization	translated interface strings and plural rules	missing translations never hide required actions	plural counts and fallback locale
+frontend	theme-switching	light dark and high-contrast themes	stored theme choice does not cause unreadable content	first paint and system preference change
+frontend	file-downloads	browser download actions and status	failed downloads are visible and retriable	expired link and interrupted transfer
+frontend	drag-and-drop	pointer and keyboard reordering	reordering remains possible without a pointer	keyboard move and canceled drag
+frontend	search-suggestions	asynchronous search suggestions	late responses cannot replace newer query results	out-of-order responses and empty query
+frontend	date-inputs	date and time entry across locales	stored instants and displayed local times remain distinguishable	DST boundary and invalid date
+frontend	real-time-updates	live UI updates from server events	duplicate or stale events cannot regress visible state	reconnect and out-of-order events
+api	request-timeouts	server and upstream request deadlines	timed-out work does not keep mutating state unnoticed	upstream hang and client disconnect
+api	content-negotiation	request and response media types	unsupported representations fail with a stable contract	missing Accept and wrong Content-Type
+api	conditional-requests	ETag and conditional HTTP operations	stale clients cannot overwrite a newer representation	If-Match conflict and unchanged read
+api	batch-endpoints	multi-item API operations	partial results identify exactly which items changed	mixed valid and invalid items
+api	api-key-rotation	service API credential rotation	old and new keys overlap only for the planned window	rotation and revoked key
+api	streaming-responses	incremental API response delivery	client cancellation releases server resources	large response and early disconnect
+api	graphql-resolvers	GraphQL field resolution and permissions	nested fields enforce the same object access rules	nested unauthorized field and batching
+api	websocket-sessions	stateful WebSocket connections	reconnect does not replay privileged actions	stale token and reconnect
+api	client-retries	outbound API retries and backoff	retries occur only for operations safe to repeat	rate limit and non-idempotent write
+api	api-deprecation	public endpoint retirement	consumers have a verified migration path before removal	old client telemetry and sunset response
+data	partition-management	table partition creation and pruning	boundary records land in a queryable partition	month rollover and missing partition
+data	cdc-pipelines	change-data-capture consumers	replayed events cannot corrupt materialized state	duplicate and out-of-order change
+data	data-quality-checks	checks on incoming datasets	rejected data is traceable to its source row	null key and distribution shift
+data	soft-deletion	logical deletion and restoration	deleted records stay excluded from ordinary reads	restore and unique-key reuse
+data	blob-lifecycle	object storage references and cleanup	cleanup never deletes a blob still referenced by a record	concurrent detach and retry
+data	encryption-at-rest	application-level data encryption	key rotation preserves access to existing ciphertext	old key and corrupted ciphertext
+data	read-replicas	replica-backed reads after writes	read-after-write flows do not silently show stale state	replica lag and failover
+data	materialized-views	derived database views and refresh	refresh produces a coherent snapshot for readers	concurrent source writes
+data	data-deduplication	merging repeated source records	merge preserves provenance and avoids data loss	conflicting fields and repeated import
+data	time-series-rollups	aggregated time-series data	rollups preserve boundary and timezone semantics	late event and daylight-saving change
+security	password-reset	account recovery token flow	reset tokens are single-use and expire	consumed token and account enumeration
+security	session-fixation	session ID rotation at authentication	pre-login session IDs cannot become authenticated	login from an existing session
+security	supply-chain-provenance	artifact origin and build attestations	published artifact traces to the reviewed source commit	mismatched digest and unsigned artifact
+security	input-sanitization	untrusted rich text and HTML rendering	sanitized content cannot execute active markup	encoded payload and allowed formatting
+security	cryptographic-key-rotation	operational rotation of signing and encryption keys	old data remains verifiable during the intended overlap	new key and retired key
+security	mfa-recovery	multi-factor recovery codes and fallback	one recovery code cannot be redeemed twice	concurrent redemption and lockout
+security	service-identity	machine-to-machine authentication	service credentials are scoped to the intended audience	wrong audience and expired token
+security	security-headers	HTTP response hardening headers	sensitive responses cannot be cached by shared intermediaries	redirect and authenticated page
+security	log-redaction	removal of secrets from telemetry	structured logs never serialize configured secret fields	nested payload and exception
+security	abuse-detection	identifying abusive account activity	legitimate bursts remain distinguishable from sustained abuse	burst and distributed attempts
+testing	mutation-testing	verification that assertions catch regressions	surviving mutations are inspected before claiming coverage	changed branch and surviving mutant
+testing	fault-injection	controlled dependency failure tests	failure injection cannot affect unrelated test runs	timeout and partial response
+testing	load-testing	capacity tests under realistic traffic	load generators report errors as well as throughput	ramp-up and saturation
+testing	soak-testing	long-duration resource stability tests	resource usage returns to baseline after traffic stops	memory growth and connection leak
+testing	compatibility-matrix	tests across supported runtimes and clients	declared support has a passing representative check	old client and latest runtime
+testing	time-dependent-tests	deterministic tests of clocks and schedules	test results do not depend on wall-clock timing	DST boundary and delayed callback
+testing	concurrent-tests	race and interleaving regression tests	the test fails for the harmful interleaving	parallel writes and lock contention
+testing	snapshot-testing	maintained expected-output snapshots	snapshot updates are reviewed for behavioral changes	unexpected field and intentional update
+testing	security-regression-tests	tests for fixed authorization defects	a test proves the previous exploit no longer works	cross-identity request and permitted request
+testing	mobile-device-matrix	tests across device capabilities	critical flows work on the minimum supported device	low memory and denied permission
+operations	secrets-rotation	production credential rollover	rotation does not require downtime or expose old secrets	dual-key window and rollback
+operations	capacity-planning	resource sizing for expected traffic	capacity estimates include peak load and failure headroom	peak replay and single-node loss
+operations	slo-alerting	user-facing service level alerts	alerts trigger on sustained user impact rather than noise	burn-rate window and recovery
+operations	log-retention	operational log storage lifecycle	retention removes expired logs without deleting active evidence	expiry boundary and incident hold
+operations	disaster-recovery	recovery of service after regional failure	recovery steps meet measured RPO and RTO	restore drill and missing dependency
+operations	infrastructure-drift	deployed infrastructure versus declared state	unreviewed drift is detected before apply	manual change and plan output
+operations	canary-rollout	progressive deployment to small cohorts	rollback triggers before widespread user impact	bad canary and healthy baseline
+operations	cost-observability	attribution of cloud spend to workloads	cost reports identify owner and anomalous growth	idle resource and traffic spike
+operations	certificate-renewal	TLS certificate expiry and replacement	certificate rotation completes before expiry	renewal failure and chain validation
+operations	worker-concurrency	background worker throughput tuning	parallelism does not exceed downstream capacity	burst queue and slow dependency
+architecture	bounded-contexts	domain ownership and terminology	one business rule has a clear owning module	cross-context workflow and duplicate rule
+architecture	saga-compensation	multi-step distributed transactions	partial completion has a defined recovery path	failure after external side effect
+architecture	data-contracts	shared schemas between producers and consumers	breaking field changes are detected before deployment	old consumer and missing field
+architecture	plugin-interfaces	extensible module interfaces	untrusted plugins receive only declared capabilities	unsupported hook and denied capability
+architecture	cache-consistency	consistency boundaries for cached reads	staleness window is explicit for each user flow	write-followed-by-read and expiry
+architecture	command-query-separation	separate read and write models	read projections cannot authorize a write alone	stale projection and denied command
+architecture	configuration-ownership	configuration defaults and precedence	deployment overrides are visible and validated	missing value and conflicting source
+architecture	backpressure	control of work entering a busy system	overload is rejected or queued within a known bound	slow consumer and traffic burst
+architecture	protocol-adapters	translation between transport and domain models	domain rules stay independent of protocol details	HTTP and queue inputs
+architecture	data-locality	placement of data and computation	cross-region calls are explicit in latency and residency decisions	region outage and residency rule
+mobile	background-sync	mobile synchronization under OS scheduling	interrupted sync resumes without duplicate mutation	app kill and reconnect
+mobile	app-updates	migration across installed app versions	older on-device data opens after upgrade	version skip and rollback
+mobile	biometric-unlock	biometric access to local secrets	biometric failure never bypasses device authentication	changed enrollment and canceled prompt
+mobile	media-capture	camera and microphone capture workflows	denied capture permissions leave a usable alternative	permission denial and interrupted capture
+mobile	large-text	font scaling and dynamic type	essential actions remain reachable at maximum text size	large type and landscape
+mobile	platform-navigation	back gestures and navigation stacks	back navigation returns to the expected task state	deep link and repeated back
+mobile	network-handoffs	connectivity changes between networks	in-flight writes are resolved before retry	Wi-Fi to cellular transition
+mobile	app-bundles	mobile package size and delivery	optional assets do not block first-use flow	fresh install and on-demand asset failure
+mobile	local-database-migrations	on-device schema upgrades	failed migration leaves recoverable user data	low storage and interrupted upgrade
+mobile	widget-updates	home-screen widget refresh and actions	stale widget data cannot trigger an invalid action	app logout and delayed refresh
+ai	retrieval-grounding	answers based on retrieved evidence	claims distinguish retrieved facts from model inference	missing source and conflicting documents
+ai	structured-output	model responses constrained to a schema	invalid output cannot cross the application boundary	truncated JSON and extra fields
+ai	model-fallback	failover between model providers	fallback preserves the task contract and privacy scope	provider outage and incompatible output
+ai	context-budget	selection of relevant context for a task	critical instructions and evidence survive truncation	long history and large attachment
+ai	tool-permissions	approval boundaries for agent actions	tool calls execute only within granted scope	read-only task and denied write
+ai	evaluation-datasets	versioned datasets for agent evaluation	evaluation examples remain reproducible and uncontaminated	seed replay and held-out case
+ai	hallucination-checks	verification of generated factual claims	unsupported claims are flagged before publication	missing citation and contradicted source
+ai	multi-agent-handoffs	transfer of work between specialized agents	handoffs preserve task constraints and evidence	partial result and conflicting conclusion
+ai	safety-evaluations	tests of harmful or out-of-scope model behavior	evaluation records the actual refusal or safe completion	adversarial prompt and benign neighbor
+ai	conversation-memory	retention of long-running agent context	stored memory can be corrected or removed	stale preference and deletion request
