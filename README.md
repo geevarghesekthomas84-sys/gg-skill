@@ -150,7 +150,7 @@ Plugin lifecycle belongs to Codex; gg-skill’s `doctor` and `uninstall` only ma
 
 ## Tested, with the limits visible
 
-The previous eight-skill release passed 25 installer tests across Windows, Linux, and macOS on Node.js 22 and 24. [View that run →](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47901144364). The 500-skill release has its own validation gate and has passed 25 local installer tests on Windows.
+The 500-skill catalog and all 25 installer tests passed on Windows, Linux, and macOS with Node.js 22 and 24. [View the passing CI run →](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47982819949). These checks verify skill files and installation behavior; individual skill quality still needs real task evaluations.
 
 | Check | Result |
 | :--- | :--- |
@@ -185,7 +185,6 @@ node --test
 
 <p align="center">
   <strong>Small workflows. Useful habits. Better handoffs.</strong><br><br>
-  Built independently, inspired by <a href="https://github.com/affaan-m/ECC">ECC</a>.<br>
-  Original workflows and installer code. Not affiliated with OpenAI or ECC.<br><br>
+  Original workflows and installer code. Not affiliated with OpenAI.<br><br>
   <a href="LICENSE">MIT licensed</a> &nbsp;·&nbsp; <a href="https://github.com/geevarghesekthomas84-sys/gg-skill/issues">Report an issue</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contribute</a>
 </p>
