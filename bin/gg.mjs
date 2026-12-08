@@ -5,11 +5,11 @@ import { HOSTS } from '../src/hosts.mjs';
 const help = `gg — engineering workflows for Codex, Antigravity, and Claude Code
 
 node bin/gg.mjs list
-node bin/gg.mjs install --target <project> [--host codex|antigravity|claude|all] [--profile core|full] [--with-instructions] [--dry-run] [--json]
+node bin/gg.mjs install --target <project> [--host codex|antigravity|claude|all] [--profile core|full|domain] [--with-instructions] [--dry-run] [--json]
 node bin/gg.mjs doctor --target <project> [--host codex|antigravity|claude|all] [--json]
 node bin/gg.mjs uninstall --target <project> [--host codex|antigravity|claude|all] [--dry-run] [--json]
 
-core is the default. Installs are additive; switching to core does not remove full skills.
+core is the default. Use list for domain profiles. Installs are additive; switching profiles does not remove installed skills.
 codex is the default host. all selects all three hosts.
 --with-instructions adds AGENTS.md / CLAUDE.md for the selected hosts.
 --with-agents remains an alias for --with-instructions.
@@ -43,7 +43,7 @@ try {
     if (command === 'doctor' && options.dryRun) throw new Error('doctor is already read-only');
     if (command === 'list') {
       const data = catalog();
-      console.log(options.json ? JSON.stringify(data, null, 2) : Object.entries(data.profiles).map(([p, s]) => `${p}: ${s.join(', ')}`).join('\n'));
+      console.log(options.json ? JSON.stringify(data, null, 2) : Object.entries(data.profiles).map(([p, s]) => `${p.padEnd(14)} ${String(s.length).padStart(3)} skills`).join('\n'));
     } else {
       const result = operate(options);
       if (options.json) console.log(JSON.stringify(result, null, 2));

@@ -52,8 +52,13 @@ Check the installation with `node bin/gg.mjs doctor --target "C:\projects\my-app
 
 **Full · 500 skills** — the eight general skills plus 82 engineering topics with six workflows each: plan, build, debug, review, test, and docs. Topics cover frontend, APIs, data, security, testing, operations, architecture, mobile, and agent systems. Browse the [topic catalog](catalog/topics.tsv) or [all skill folders](skills/).
 
+**Focused profiles** — choose `frontend`, `api`, `data`, `security`, `testing`, `operations`, `architecture`, `mobile`, or `ai`. Each includes the four core skills and its topic workflows. Run `node bin/gg.mjs list` to see profile sizes.
+
 ```powershell
 node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full
+
+# Or install a focused profile
+node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile security
 ```
 
 For example, `gg-pagination-test` focuses on pagination tests and `gg-authorization-review` focuses on authorization review. The 492 topic skills use topic-specific constraints and checks; each one has not yet been evaluated in a live agent session.

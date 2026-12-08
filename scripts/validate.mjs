@@ -9,6 +9,11 @@ assert.ok(all?.length, 'full profile must contain skills');
 assert.equal(all.length, 500, 'full profile must contain exactly 500 skills');
 assert.equal(new Set(all).size, all.length, 'skill names must be unique');
 assert.ok(profiles.core?.every(name => all.includes(name)), 'core must be a subset of full');
+for (const [profile, names] of Object.entries(profiles)) {
+  assert.ok(Array.isArray(names) && names.length > 0, `${profile} must contain skills`);
+  assert.equal(new Set(names).size, names.length, `${profile} has duplicate skills`);
+  assert.ok(names.every(name => all.includes(name)), `${profile} includes unknown skills`);
+}
 const folders = fs.readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
 assert.deepEqual(folders, [...all].sort(), 'full must include every skill exactly once');
 for (const name of all) {

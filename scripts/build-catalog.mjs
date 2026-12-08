@@ -63,6 +63,13 @@ for (const topic of topics) {
 }
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8'));
 catalog.profiles.full = [...existing, ...names];
+for (const domain of [...new Set(topics.map(topic => topic.domain))].sort()) {
+  catalog.profiles[domain] = [
+    ...catalog.profiles.core,
+    ...topics.filter(topic => topic.domain === domain).flatMap(topic =>
+      Object.keys(modes).map(mode => `gg-${topic.slug}-${mode}`))
+  ];
+}
 const serialized = `${JSON.stringify(catalog, null, 2)}\n`;
 if (process.argv.includes('--check')) {
   if (fs.readFileSync(path.join(root, 'catalog.json'), 'utf8') !== serialized) throw new Error('Catalog drift');

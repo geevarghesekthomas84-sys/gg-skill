@@ -280,3 +280,13 @@ test('host CLI flags install Claude skills and select only that host', t => {
   assert.equal(cli('install', '--target', target, '--host', 'bad').status, 1);
   assert.equal(cli('doctor', '--target', target, '--with-instructions').status, 1);
 });
+
+test('a domain profile installs only its topics plus core', t => {
+  const { target } = fixture(t);
+  const result = operate({ command: 'install', target, profile: 'security', host: 'codex' });
+  assert.equal(result.actions.length, 64);
+  assert.ok(fs.existsSync(skill(target, 'gg-plan')));
+  assert.ok(fs.existsSync(skill(target, 'gg-authorization-review')));
+  assert.equal(fs.existsSync(skill(target, 'gg-pagination-test')), false);
+  assert.equal(operate({ command: 'doctor', target }).healthy, true);
+});
