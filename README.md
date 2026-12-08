@@ -1,64 +1,76 @@
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="gg-skill: 500 engineering skills for Codex, Antigravity, and Claude Code" width="100%">
+  <img src="assets/readme-hero.svg" width="100%" alt="gg-skill: 500 engineering skills for Codex, Antigravity, and Claude Code">
 </p>
 
-<p align="center">
-  <strong>One catalog. Three coding agents. Your workflow.</strong><br>
-  500 readable skills across 82 engineering topics.
-</p>
+<p align="center"><strong>Build better with the coding agent you already use.</strong></p>
 
 <p align="center">
-  <a href="#install-in-two-minutes">Get started</a> ·
-  <a href="#choose-your-catalog">Explore the catalog</a> ·
-  <a href="docs/ide-setup.md">IDE setup</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="docs/ide-setup.md">IDE guide</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 ---
 
-## Install in two minutes
+## Quick start
 
-You need Node.js 22 or newer and an existing project folder. Clone this repository, then run the installer from the clone:
+Install the four core skills into an existing project. You need Node.js 22+ and Git; the installer has no npm dependencies.
+
+**1 · Clone**
 
 ```sh
 git clone https://github.com/geevarghesekthomas84-sys/gg-skill.git
 cd gg-skill
 ```
 
+**2 · Install**
+
 ```powershell
 node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile core
-node bin/gg.mjs doctor --target "C:\projects\my-app" --host all
 ```
 
-Replace `C:\projects\my-app` with your existing project path. On macOS or Linux, use a path such as `/home/me/projects/my-app`. Use `--host codex`, `antigravity`, or `claude` if you only use one. Add `--dry-run` to preview the files before installation.
+Replace the example with your project folder. On macOS or Linux, use your normal absolute project path. `--host all` installs for Codex, Antigravity, and Claude Code; you can also select one host. Add `--dry-run` to preview changes.
 
-Open that project in your IDE and try a planning request:
+**3 · Use it**
 
-| Host | Prompt |
-| --- | --- |
-| Codex | `Use $gg-plan to plan this change. Do not edit files yet.` |
-| Antigravity | `Use the gg-plan skill to plan this change. Do not edit files yet.` |
-| Claude Code | `/gg-plan Plan this change. Do not edit files yet.` |
+Open that project in your agent and ask it to use `gg-plan`:
 
-See [IDE setup](docs/ide-setup.md) if a skill does not appear.
+- **Codex:** `Use $gg-plan to plan this change.`
+- **Antigravity:** `Use the gg-plan skill to plan this change.`
+- **Claude Code:** `/gg-plan Plan this change.`
 
-## Choose your catalog
+Check the installation with `node bin/gg.mjs doctor --target "C:\projects\my-app" --host all`. See the [IDE guide](docs/ide-setup.md) if a skill is not discovered.
 
-`core` is the default and installs `gg-plan`, `gg-build`, `gg-debug`, and `gg-review`.
+---
 
-`full` installs 500 skills: the eight general workflows plus six task modes for each of 82 topics. The modes are **plan, build, debug, review, test, and docs**. Topics include API design, database migrations, accessibility, deployment, mobile apps, and agent tooling. Browse the [topic source](catalog/topics.tsv) or the [skill folders](skills/).
+## What you get
 
-For example, `gg-pagination-test` targets pagination tests, while `gg-pagination-review` targets a read-only review of pagination changes. The 492 topic skills are generated from topic-specific constraints and checks. They have not each been evaluated in a live agent session.
+### Start small. Expand when you need more.
 
-To install the full catalog:
+**Core · 4 skills** — [`gg-plan`](skills/gg-plan/SKILL.md), [`gg-build`](skills/gg-build/SKILL.md), [`gg-debug`](skills/gg-debug/SKILL.md), and [`gg-review`](skills/gg-review/SKILL.md). This is the default install.
+
+**Full · 500 skills** — the eight general skills plus 82 engineering topics with six workflows each: plan, build, debug, review, test, and docs. Topics cover frontend, APIs, data, security, testing, operations, architecture, mobile, and agent systems. Browse the [topic catalog](catalog/topics.tsv) or [all skill folders](skills/).
 
 ```powershell
 node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full
 ```
 
-The installer uses `.agents/skills/` for Codex and Antigravity, and `.claude/skills/` for Claude Code. Optional project instructions can be added with `--with-instructions`. It tracks the files it installs and preserves locally modified files when uninstalling. See the [installer reference](docs/installer.md) for updates, conflicts, and removal.
+For example, `gg-pagination-test` focuses on pagination tests and `gg-authorization-review` focuses on authorization review. The 492 topic skills use topic-specific constraints and checks; each one has not yet been evaluated in a live agent session.
 
-## Verify and contribute
+### One catalog. Three hosts.
+
+- **Codex** and **Antigravity** read the installed `.agents/skills/` files.
+- **Claude Code** reads the installed `.claude/skills/` files.
+- Optional project instructions are available with `--with-instructions`.
+
+The installer tracks ownership across hosts, refuses to overwrite unowned or modified files, and preserves local edits during uninstall. Read the [installer reference](docs/installer.md) for updates and removal. A native Codex plugin manifest is also included; the [IDE guide](docs/ide-setup.md) explains the project install path.
+
+---
+
+## Built in the open
+
+The 500-skill catalog and all 25 installer tests passed on Windows, Linux, and macOS with Node.js 22 and 24. [View the CI run](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47982819949). These checks verify packaging and installation, not the quality of every agent response. Live IDE discovery remains a separate check; see [verification notes](docs/verification.md).
 
 ```sh
 node scripts/build-catalog.mjs --check
@@ -66,8 +78,12 @@ node scripts/validate.mjs
 node --test
 ```
 
-The 500-skill catalog and 25 installer tests passed on Windows, Linux, and macOS with Node.js 22 and 24 in [GitHub Actions](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47982819949). This verifies the catalog and installer, not every skill’s answer quality. A Claude Code planning smoke test passed; Codex and Antigravity live discovery still need further verification. Details are in [verification notes](docs/verification.md).
+Improve a workflow in [`skills/`](skills/) or edit the generated topic source in [`catalog/topics.tsv`](catalog/topics.tsv). Then run `npm run generate` and the checks above. See [contributing](CONTRIBUTING.md).
 
-To improve a workflow, edit its source in `skills/` or, for generated topic skills, edit `catalog/topics.tsv` and `scripts/build-catalog.mjs`, then run `npm run generate`. See [contributing](CONTRIBUTING.md).
+---
 
-gg-skill is [MIT licensed](LICENSE). [Report an issue](https://github.com/geevarghesekthomas84-sys/gg-skill/issues) or read the [security policy](SECURITY.md).
+<p align="center">
+  <a href="LICENSE">MIT license</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://github.com/geevarghesekthomas84-sys/gg-skill/issues">Issues</a>
+</p>
