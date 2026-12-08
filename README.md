@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="gg — Good workflows. Great builds. Eight engineering skills for Codex, Antigravity, and Claude Code." width="100%">
+  <img src="assets/readme-hero.svg" alt="gg-skill — Good workflows. Great builds. Eight engineering skills for Codex, Antigravity, and Claude Code." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/geevarghesekthomas84-sys/gg/actions/workflows/ci.yml"><img src="https://github.com/geevarghesekthomas84-sys/gg/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/geevarghesekthomas84-sys/gg-skill/actions/workflows/ci.yml"><img src="https://github.com/geevarghesekthomas84-sys/gg-skill/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   &nbsp; <code>v0.2.0</code> &nbsp; <code>Node.js 22+</code> &nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
@@ -24,7 +24,7 @@
 
 ## Your agent. A more consistent workflow.
 
-gg gives your coding agent reusable instructions for planning, implementation, debugging, and review. Keep the same working approach as you move between editors, and customize the Markdown to fit your projects.
+gg-skill gives your coding agent reusable instructions for planning, implementation, debugging, and review. Keep the same working approach as you move between editors, and customize the Markdown to fit your projects.
 
 <table>
 <tr>
@@ -47,11 +47,11 @@ Preview changes before installing. Track owned files. Preserve your edits when u
 
 You need **Node.js 22+**, **Git**, and a supported coding agent. Your agent uses its existing account setup; the installer needs no API key or npm dependencies.
 
-**1. Get gg**
+**1. Get gg-skill**
 
 ```sh
-git clone https://github.com/geevarghesekthomas84-sys/gg.git
-cd gg
+git clone https://github.com/geevarghesekthomas84-sys/gg-skill.git
+cd gg-skill
 ```
 
 **2. Install into your project**
@@ -95,7 +95,7 @@ Start with **core** for everyday work, or choose **full** for all eight skills.
 | **07** | [`gg-docs`](skills/gg-docs/SKILL.md) | Documentation checked against the implementation | Full |
 | **08** | [`gg-handoff`](skills/gg-handoff/SKILL.md) | A compact checkpoint with evidence and next steps | Full |
 
-**Full includes Core.** With no profile flag, gg installs Core. These skills guide your agent; they do not create background agents or enforce policies automatically.
+**Full includes Core.** With no profile flag, gg-skill installs Core. The existing `gg-*` skill names and `bin/gg.mjs` command remain available for installed projects. These skills guide your agent; they do not create background agents or enforce policies automatically.
 
 ## Three hosts. One source of truth.
 
@@ -105,12 +105,12 @@ Start with **core** for everyday work, or choose **full** for all eight skills.
 | **Antigravity** · IDE, compatible app and CLI | `.agents/skills/` | `AGENTS.md` |
 | **Claude Code** · CLI and IDE integration | `.claude/skills/` | `CLAUDE.md` |
 
-Codex and Antigravity share files. gg tracks registered owners so removing one host keeps files used by the other. Add `--with-instructions` to install optional instructions; existing unowned files are never overwritten.
+Codex and Antigravity share files. gg-skill tracks registered owners so removing one host keeps files used by the other. Add `--with-instructions` to install optional instructions; existing unowned files are never overwritten.
 
 <details>
 <summary><strong>Installation, updates, and removal</strong></summary>
 
-Run these from the gg checkout, replacing the target with your project folder:
+Run these from the gg-skill checkout, replacing the target with your project folder:
 
 ```powershell
 # Preview the complete installation
@@ -126,7 +126,7 @@ node bin/gg.mjs uninstall --target "C:\projects\my-app" --host claude --dry-run
 node bin/gg.mjs uninstall --target "C:\projects\my-app" --host all
 ```
 
-To update skills, rerun install from an updated gg checkout. Locally modified or unowned files cause a conflict before installation writes anything. Uninstall preserves edited files. Switching profiles is additive.
+To update skills, rerun install from an updated gg-skill checkout. Locally modified or unowned files cause a conflict before installation writes anything. Uninstall preserves edited files. Switching profiles is additive.
 
 [Complete installer reference →](docs/installer.md)
 
@@ -138,19 +138,19 @@ To update skills, rerun install from an updated gg checkout. Locally modified or
 On a Codex version with native plugin support:
 
 ```powershell
-codex plugin marketplace add "C:\path\to\gg"
+codex plugin marketplace add "C:\path\to\gg-skill"
 codex plugin add gg@gg
 ```
 
-Use your actual gg checkout path. The plugin exposes all eight skills but does not install project instructions. Choose either the plugin or copied project skills to avoid duplicate names.
+Use your actual gg-skill checkout path. The plugin exposes all eight skills but does not install project instructions. Choose either the plugin or copied project skills to avoid duplicate names.
 
-Plugin lifecycle belongs to Codex; gg’s `doctor` and `uninstall` only manage copied skills. The plugin manifests are statically checked; native plugin loading remains unverified. No hooks or MCP servers are bundled.
+Plugin lifecycle belongs to Codex; gg-skill’s `doctor` and `uninstall` only manage copied skills. The plugin manifests are statically checked; native plugin loading remains unverified. No hooks or MCP servers are bundled.
 
 </details>
 
 ## Tested, with the limits visible
 
-**25 installer tests passed across Windows, Linux, and macOS on Node.js 22 and 24.** [View the verified run →](https://github.com/geevarghesekthomas84-sys/gg/actions/runs/47901144364)
+**25 installer tests passed across Windows, Linux, and macOS on Node.js 22 and 24.** [View the verified run →](https://github.com/geevarghesekthomas84-sys/gg-skill/actions/runs/47901144364)
 
 | Check | Result |
 | :--- | :--- |
@@ -186,5 +186,5 @@ node --test
   <strong>Small workflows. Useful habits. Better handoffs.</strong><br><br>
   Built independently, inspired by <a href="https://github.com/affaan-m/ECC">ECC</a>.<br>
   Original workflows and installer code. Not affiliated with OpenAI or ECC.<br><br>
-  <a href="LICENSE">MIT licensed</a> &nbsp;·&nbsp; <a href="https://github.com/geevarghesekthomas84-sys/gg/issues">Report an issue</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="LICENSE">MIT licensed</a> &nbsp;·&nbsp; <a href="https://github.com/geevarghesekthomas84-sys/gg-skill/issues">Report an issue</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">Contribute</a>
 </p>

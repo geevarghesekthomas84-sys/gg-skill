@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
-  <title id="title">gg — Good workflows. Great builds.</title>
+  <title id="title">gg-skill — Good workflows. Great builds.</title>
   <desc id="desc">Eight engineering skills for Codex, Antigravity, and Claude Code. Plan, build, review, ship.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -34,7 +34,7 @@
     <rect width="458" height="256" rx="14" fill="#10191e" stroke="#2a3c3e"/>
     <path d="M0 43H458" stroke="#2a3c3e"/>
     <circle cx="22" cy="22" r="4" fill="#87b09f"/><circle cx="38" cy="22" r="4" fill="#536d63"/><circle cx="54" cy="22" r="4" fill="#344c43"/>
-    <text x="435" y="27" text-anchor="end" fill="#738c81" font-family="Consolas,monospace" font-size="12">gg / your next change</text>
+  <text x="435" y="27" text-anchor="end" fill="#738c81" font-family="Consolas,monospace" font-size="12">gg-skill / your next change</text>
     <g font-family="Consolas,monospace" font-size="18">
       <text x="26" y="88" fill="#8fefbb">01</text><text x="76" y="88" fill="#e1eee7">Plan with context</text>
       <text x="26" y="128" fill="#8fefbb">02</text><text x="76" y="128" fill="#e1eee7">Build the behavior</text>

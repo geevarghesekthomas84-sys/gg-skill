@@ -1,6 +1,6 @@
 {
   "name": "gg",
-  "interface": { "displayName": "gg" },
+  "interface": { "displayName": "gg-skill" },
   "plugins": [
     {
       "name": "gg",

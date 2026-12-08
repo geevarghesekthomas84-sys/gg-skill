@@ -1,6 +1,6 @@
 # Security and reporting
 
-gg's installer reads bundled skills and writes to the explicit project target.
+gg-skill's installer reads bundled skills and writes to the explicit project target.
 It makes no network requests and does not execute installed skills. The selected agent host decides
 how to act on those instructions under the host's permissions and user requests.
 

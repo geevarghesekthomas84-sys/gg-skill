@@ -1,4 +1,4 @@
-# Contributing to gg
+# Contributing to gg-skill
 
 For code changes, explain the problem and test the observable behavior. Run
 `node scripts/validate.mjs` and `node --test` before submitting a pull request.

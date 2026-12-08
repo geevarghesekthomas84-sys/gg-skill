@@ -1,6 +1,6 @@
-# Working on gg
+# Working on gg-skill
 
-gg is a dependency-free Node.js toolkit that installs skills for Codex, Antigravity,
+gg-skill is a dependency-free Node.js toolkit that installs skills for Codex, Antigravity,
 and Claude Code into a chosen project.
 
 - `node scripts/validate.mjs` checks the catalog and skill metadata.

@@ -1,6 +1,6 @@
-# Use gg in your IDE
+# Use gg-skill in your IDE
 
-Run commands from the gg checkout, using the existing project folder as the target.
+Run commands from the gg-skill checkout, using the existing project folder as the target.
 Install all eight workflows for every host:
 
 ```powershell
