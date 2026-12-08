@@ -1,50 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
-  <title id="title">gg-skill — Good workflows. Great builds.</title>
-  <desc id="desc">Five hundred engineering skills for Codex, Antigravity, and Claude Code. Plan, build, review, ship.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">gg-skill: 500 skills, three coding agents</title>
+  <desc id="desc">Bold dark blue banner showing gg-skill and a set of agent workflow commands.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#101d22"/><stop offset="1" stop-color="#0a1015"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#10112a"/>
+      <stop offset=".55" stop-color="#151640"/>
+      <stop offset="1" stop-color="#0b1833"/>
     </linearGradient>
-    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#b6fbd7"/><stop offset="1" stop-color="#66dcaf"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#55e6d4"/>
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#a5ddcd" stroke-opacity=".035"/>
-    </pattern>
+    <radialGradient id="glow"><stop stop-color="#6f5ceb" stop-opacity=".34"/><stop offset="1" stop-color="#6f5ceb" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a3b5e5" opacity=".16"/></pattern>
   </defs>
-  <rect width="1200" height="440" rx="22" fill="url(#bg)"/>
-  <rect width="1200" height="440" rx="22" fill="url(#grid)"/>
-  <path d="M840 0H1200V440H1080Z" fill="#a6f5ca" opacity=".025"/>
-  <rect x="48" y="44" width="68" height="64" rx="18" fill="url(#mint)"/>
-  <text x="82" y="86" text-anchor="middle" fill="#10251e" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-3">gg</text>
-  <text x="138" y="72" fill="#e9f4ee" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">THE ENGINEERING WORKFLOW KIT</text>
-  <text x="138" y="97" fill="#88a299" font-family="Segoe UI,Arial,sans-serif" font-size="14">Open source. Readable. Yours to shape.</text>
-  <text x="48" y="179" fill="#f3f8f5" font-family="Segoe UI,Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Good workflows.</text>
-  <text x="48" y="241" fill="#9befc3" font-family="Segoe UI,Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Great builds.</text>
-  <text x="50" y="283" fill="#a4b6b0" font-family="Segoe UI,Arial,sans-serif" font-size="18">One toolkit for the agents you already use.</text>
-  <g font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#cbdcd4">
-    <rect x="48" y="322" width="104" height="36" rx="18" fill="#172923" stroke="#2c4439"/>
-    <text x="100" y="345" text-anchor="middle">Codex</text>
-    <rect x="162" y="322" width="132" height="36" rx="18" fill="#172923" stroke="#2c4439"/>
-    <text x="228" y="345" text-anchor="middle">Antigravity</text>
-    <rect x="304" y="322" width="144" height="36" rx="18" fill="#172923" stroke="#2c4439"/>
-    <text x="376" y="345" text-anchor="middle">Claude Code</text>
+  <rect width="1200" height="460" rx="24" fill="url(#background)"/>
+  <rect width="1200" height="460" rx="24" fill="url(#dots)"/>
+  <circle cx="1000" cy="90" r="350" fill="url(#glow)"/>
+  <path d="M0 455H1200" stroke="url(#accent)" stroke-width="5"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="55" y="78" fill="#8fa2da" font-size="19" font-weight="700" letter-spacing="4">OPEN-SOURCE AGENT SKILLS</text>
+    <text x="50" y="178" fill="#fff" font-size="94" font-weight="800" letter-spacing="-6">gg-skill</text>
+    <rect x="56" y="207" width="290" height="4" rx="2" fill="url(#accent)"/>
+    <text x="55" y="266" fill="#f5f5ff" font-size="27" font-weight="700">Build with a better workflow.</text>
+    <text x="55" y="307" fill="#a9b4d5" font-size="19">Codex  ·  Antigravity  ·  Claude Code</text>
+    <text x="55" y="397" fill="#b9c7e7" font-size="16" font-weight="700" letter-spacing="2">PLAN  /  BUILD  /  DEBUG  /  REVIEW  /  TEST  /  DOCS</text>
   </g>
-  <g transform="translate(694 94)">
-    <rect width="458" height="256" rx="14" fill="#10191e" stroke="#2a3c3e"/>
-    <path d="M0 43H458" stroke="#2a3c3e"/>
-    <circle cx="22" cy="22" r="4" fill="#87b09f"/><circle cx="38" cy="22" r="4" fill="#536d63"/><circle cx="54" cy="22" r="4" fill="#344c43"/>
-  <text x="435" y="27" text-anchor="end" fill="#738c81" font-family="Consolas,monospace" font-size="12">gg-skill / your next change</text>
-    <g font-family="Consolas,monospace" font-size="18">
-      <text x="26" y="88" fill="#8fefbb">01</text><text x="76" y="88" fill="#e1eee7">Plan with context</text>
-      <text x="26" y="128" fill="#8fefbb">02</text><text x="76" y="128" fill="#e1eee7">Build the behavior</text>
-      <text x="26" y="168" fill="#8fefbb">03</text><text x="76" y="168" fill="#e1eee7">Review the change</text>
-      <path d="M26 190H432" stroke="#253b33"/>
-      <text x="26" y="224" fill="#8fefbb">&gt;</text><text x="50" y="224" fill="#92aaa0">Ship with evidence.</text>
-      <rect x="280" y="210" width="9" height="17" rx="1" fill="#8fefbb"/>
-    </g>
+  <g transform="translate(719 73)">
+    <rect width="418" height="314" rx="18" fill="#0d1028" stroke="#555a9a" stroke-width="2"/>
+    <path d="M0 54H418" stroke="#3c426f"/>
+    <circle cx="26" cy="27" r="5" fill="#a78bfa"/><circle cx="46" cy="27" r="5" fill="#55e6d4"/><circle cx="66" cy="27" r="5" fill="#607095"/>
+    <text x="388" y="33" text-anchor="end" fill="#8694bd" font-family="Consolas,monospace" font-size="13">gg-skill / catalog</text>
+    <text x="26" y="113" fill="#a78bfa" font-family="Consolas,monospace" font-size="70" font-weight="700">500</text>
+    <text x="205" y="109" fill="#f6f7ff" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700">SKILLS</text>
+    <text x="205" y="137" fill="#98a8d2" font-family="Consolas,monospace" font-size="15">82 topics · 3 agents</text>
+    <path d="M26 164H391" stroke="#343b67"/>
+    <text x="28" y="209" fill="#55e6d4" font-family="Consolas,monospace" font-size="19">$ gg-pagination-test</text>
+    <text x="28" y="248" fill="#55e6d4" font-family="Consolas,monospace" font-size="19">$ gg-authorization-review</text>
+    <text x="28" y="287" fill="#55e6d4" font-family="Consolas,monospace" font-size="19">$ gg-deployment-health-plan</text>
   </g>
-  <path d="M48 389H1152" stroke="#294036"/>
-  <text x="50" y="417" fill="#7e9a8d" font-family="Consolas,monospace" font-size="12" letter-spacing="2">500 SKILLS / 3 HOSTS / ZERO NPM DEPENDENCIES</text>
-  <text x="1150" y="417" text-anchor="end" fill="#7e9a8d" font-family="Consolas,monospace" font-size="12">MIT LICENSE</text>
 </svg>
