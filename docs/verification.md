@@ -1,5 +1,13 @@
 # Verification scope
 
+Version 0.5.1 makes review skills usable for current-code audits as well as diff
+reviews. A review now asks for a comparison base only when there is a change;
+otherwise it examines current behavior and states the coverage limit. This
+addresses the tenant-access evaluation, whose fixture had no meaningful diff.
+A fresh Claude Code read-only trial loaded the revised skill, identified the
+cross-tenant read, and explicitly treated the fixture as a current-code audit
+without claiming the issue was introduced by a change.
+
 Version 0.5.0 rewrites all 1,040 skill files with explicit purpose, reasoning,
 workflow, and completion guidance. The eight core skills were edited directly;
 the 1,032 topic skills were regenerated from mode-specific workflows, nine domain

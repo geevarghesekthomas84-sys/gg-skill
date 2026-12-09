@@ -81,17 +81,17 @@ const modes = {
     output: 'Explain the causal chain, correction or proposed correction, commands and results, and remaining uncertainty. Keep diagnosis-only work read-only.'
   },
   review: {
-    purpose: 'Review', description: 'Use for a read-only code review of changes to',
-    goal: t => `Find actionable defects in changes to ${t.focus}, with evidence rather than speculative warnings.`,
-    think: t => `Ask what concrete input or state could break this rule: ${t.invariant}. Check whether the changed code introduced the issue and whether existing guards already prevent it.`,
+    purpose: 'Review', description: 'Use for a read-only review of code or changes involving',
+    goal: t => `Find actionable defects in ${t.focus}, with evidence rather than speculative warnings.`,
+    think: t => `Ask what concrete input or state could break this rule: ${t.invariant}. Check whether existing guards prevent it. When reviewing a change, also check whether that change introduced the issue.`,
     steps: t => [
-      'Establish the diff base and scope; read the changed code and the callers, contracts, and tests needed to understand it.',
+      'Establish the requested scope. If there is a change, identify its diff base; otherwise review current behavior without inventing a diff. Read relevant callers, contracts, and tests.',
       `Trace ${t.focus} through a realistic normal case and a case involving ${t.check}.`,
       'For each candidate finding, identify a trigger and observable consequence. Check nearby guards and use a contained reproducer when cheap.',
       'Rank confirmed findings by impact; keep unverified concerns and coverage limits separate.'
     ],
     proof: t => `Each finding shows a specific way to break the rule (${t.invariant}), or the review states what it could not verify.`,
-    output: 'Give location, trigger, consequence, severity, and correction direction for each finding. Make no edits or remote comments on a review-only request.'
+    output: 'Give location, trigger, consequence, severity, and correction direction for each finding. State whether it was introduced by a change when that can be verified. Make no edits or remote comments on a review-only request.'
   },
   test: {
     purpose: 'Test', description: 'Use when adding or evaluating automated tests for',
