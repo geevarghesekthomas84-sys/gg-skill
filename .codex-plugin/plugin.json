@@ -1,6 +1,6 @@
 {
   "name": "gg",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "gg-skill: 1,040 engineering workflows for Codex across planning, building, debugging, review, testing, and documentation.",
   "author": { "name": "gg-skill" },
   "license": "MIT",

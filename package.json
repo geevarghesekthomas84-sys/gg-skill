@@ -1,12 +1,12 @@
 {
   "name": "@geevarghesekthomas84-sys/gg-skill",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "gg-skill — reusable engineering workflows for Codex, Antigravity, and Claude Code",
   "type": "module",
   "license": "MIT",
   "repository": "https://github.com/geevarghesekthomas84-sys/gg-skill",
   "bin": { "gg-skill": "./bin/gg.mjs" },
-  "files": ["bin/", "src/", "skills/", "templates/", "catalog.json", "README.md", "LICENSE"],
+  "files": ["assets/", "bin/", "src/", "skills/", "templates/", "catalog.json", "README.md", "LICENSE"],
   "publishConfig": { "registry": "https://npm.pkg.github.com" },
   "engines": { "node": ">=22" },
   "scripts": {

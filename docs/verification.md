@@ -1,5 +1,10 @@
 # Verification scope
 
+Version 0.7.1 fixes the package README's broken banner by using an absolute
+image URL and including the SVG in the npm archive. The package check now
+verifies both. README links to repository files also use absolute URLs so they
+work from the GitHub Packages page.
+
 Version 0.7.0 publishes a scoped GitHub npm package through a manual workflow.
 The archive check verifies that the CLI, catalog, templates, and all 1,040 skills
 are present while test and temporary files are absent. An offline install of the

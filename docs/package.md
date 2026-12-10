@@ -1,15 +1,16 @@
 # GitHub npm package
 
-[`@geevarghesekthomas84-sys/gg-skill` v0.7.0](https://github.com/geevarghesekthomas84-sys/gg-skill/pkgs/npm/gg-skill)
+[`@geevarghesekthomas84-sys/gg-skill`](https://github.com/geevarghesekthomas84-sys/gg-skill/pkgs/npm/gg-skill)
 is published on GitHub Packages and is public. The v0.6.0 GitHub release is a
 separate source release.
 
 ## What is packaged
 
 The archive contains the `gg-skill` command, installer code, catalog, templates,
-README, license, and all 1,040 skills. It excludes tests, evaluation fixtures,
-workflows, and local temporary files. `npm pack --dry-run --json` reported 1,049
-files and an approximately 108 KB compressed archive on Windows. An offline install of the
+README, banner image, license, and all 1,040 skills. It excludes tests,
+evaluation fixtures, workflows, and local temporary files. For v0.7.1,
+`npm pack --dry-run --json` reported 1,050 files and an approximately 109 KB
+compressed archive on Windows. An offline install of the v0.7.0
 archive passed `gg-skill list`, a core installation for all three hosts, and
 `gg-skill doctor` in a disposable project.
 
@@ -22,9 +23,8 @@ once for each package version after reviewing the commit and CI. npm versions
 cannot be republished with different contents.
 
 GitHub's npm registry requires a scoped package name. The `repository` field
-links this package to the public source repository. The v0.7.0 publish workflow
-passed, and the package settings show public visibility. The package page is
-linked above.
+links this package to the public source repository. The package settings show
+public visibility. The package page is linked above.
 
 ## Install
 
