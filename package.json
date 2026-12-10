@@ -1,15 +1,19 @@
 {
-  "name": "gg-skill",
-  "version": "0.6.0",
-  "private": true,
+  "name": "@geevarghesekthomas84-sys/gg-skill",
+  "version": "0.7.0",
   "description": "gg-skill — reusable engineering workflows for Codex, Antigravity, and Claude Code",
   "type": "module",
   "license": "MIT",
+  "repository": "https://github.com/geevarghesekthomas84-sys/gg-skill",
+  "bin": { "gg-skill": "./bin/gg.mjs" },
+  "files": ["bin/", "src/", "skills/", "templates/", "catalog.json", "README.md", "LICENSE"],
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
     "generate": "node scripts/build-catalog.mjs",
+    "check:package": "node scripts/check-package.mjs",
     "validate": "node scripts/build-catalog.mjs --check && node scripts/validate.mjs",
-    "check": "node scripts/build-catalog.mjs --check && node scripts/validate.mjs && node --test"
+    "check": "node scripts/build-catalog.mjs --check && node scripts/validate.mjs && node scripts/check-package.mjs && node --test"
   }
 }

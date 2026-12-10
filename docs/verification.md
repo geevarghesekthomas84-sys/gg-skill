@@ -1,5 +1,11 @@
 # Verification scope
 
+Version 0.7.0 prepares a scoped GitHub npm package and manual publish workflow.
+The archive check verifies that the CLI, catalog, templates, and all 1,040 skills
+are present while test and temporary files are absent. An offline install of the
+tarball passed `list`, core installation for all three hosts, and `doctor`.
+Publishing and registry installation remain separate checks.
+
 Version 0.6.0 adds offline skill search across names, descriptions, and skill
 guidance. Search can filter by profile and cap results; CLI tests verify ranking,
 JSON output, and invalid options. This improves discovery of the existing 1,040

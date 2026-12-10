@@ -42,6 +42,10 @@ Open that project in your agent and ask it to use `gg-plan`:
 
 Check the installation with `node bin/gg.mjs doctor --target "C:\projects\my-app" --host all`. See the [IDE guide](docs/ide-setup.md) if a skill is not discovered.
 
+The source release and GitHub npm package are separate. Package publishing is
+prepared for v0.7.0 but has not been run; see [package setup](docs/package.md)
+for its archive contents, authenticated installation, and release workflow.
+
 ---
 
 ## What you get
