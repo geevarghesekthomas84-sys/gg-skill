@@ -8,6 +8,7 @@ For a new workflow, create `skills/gg-your-name/SKILL.md` with `name` and
 `description` frontmatter, then add it to `catalog.json`. Keep descriptions specific
 enough that unrelated requests do not trigger the workflow. Include only guidance
 that improves decisions; avoid copying general coding manuals into skills.
+Check how users will find it with `node bin/gg.mjs search <task words>`.
 
 The 1,032 topic workflows are generated from 172 records in `catalog/topics.tsv` and
 six task modes in `scripts/build-catalog.mjs`. Edit those sources and run

@@ -1,5 +1,10 @@
 # Verification scope
 
+Version 0.6.0 adds offline skill search across names, descriptions, and skill
+guidance. Search can filter by profile and cap results; CLI tests verify ranking,
+JSON output, and invalid options. This improves discovery of the existing 1,040
+skills without increasing the catalog size.
+
 Version 0.5.1 makes review skills usable for current-code audits as well as diff
 reviews. A review now asks for a comparison base only when there is a change;
 otherwise it examines current behavior and states the coverage limit. This

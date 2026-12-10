@@ -54,6 +54,17 @@ Check the installation with `node bin/gg.mjs doctor --target "C:\projects\my-app
 
 **Focused profiles** — choose `frontend`, `api`, `data`, `security`, `testing`, `operations`, `architecture`, `mobile`, or `ai`. Each includes the four core skills and its topic workflows. Run `node bin/gg.mjs list` to see profile sizes.
 
+Find a skill by task before installing a large profile:
+
+```sh
+node bin/gg.mjs search authorization review --profile security --limit 5
+node bin/gg.mjs search tenant --profile architecture --json
+```
+
+Search checks names, descriptions, and skill guidance, ranks name matches first,
+and works offline. Use the result's name in your agent prompt or open its
+`skills/<name>/SKILL.md` file to inspect the workflow.
+
 ```powershell
 node bin/gg.mjs install --target "C:\projects\my-app" --host all --profile full
 
