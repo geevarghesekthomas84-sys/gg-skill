@@ -42,9 +42,10 @@ Open that project in your agent and ask it to use `gg-plan`:
 
 Check the installation with `node bin/gg.mjs doctor --target "C:\projects\my-app" --host all`. See the [IDE guide](docs/ide-setup.md) if a skill is not discovered.
 
-The source release and GitHub npm package are separate. Package publishing is
-prepared for v0.7.0 but has not been run; see [package setup](docs/package.md)
-for its archive contents, authenticated installation, and release workflow.
+The [GitHub npm package](https://github.com/geevarghesekthomas84-sys/gg-skill/pkgs/npm/gg-skill)
+is published as v0.7.0. GitHub Packages requires authentication to install it,
+including when the package is public. See the [package guide](docs/package.md)
+for setup and installation. The GitHub source release is separate.
 
 ---
 

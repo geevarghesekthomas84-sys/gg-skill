@@ -1,8 +1,8 @@
 # GitHub npm package
 
-The repository is prepared to publish `@geevarghesekthomas84-sys/gg-skill`
-version `0.7.0` to GitHub Packages. The package is not published yet. The
-published v0.6.0 GitHub release is a source release, not a registry package.
+[`@geevarghesekthomas84-sys/gg-skill` v0.7.0](https://github.com/geevarghesekthomas84-sys/gg-skill/pkgs/npm/gg-skill)
+is published on GitHub Packages and is public. The v0.6.0 GitHub release is a
+separate source release.
 
 ## What is packaged
 
@@ -22,11 +22,11 @@ once for each package version after reviewing the commit and CI. npm versions
 cannot be republished with different contents.
 
 GitHub's npm registry requires a scoped package name. The `repository` field
-links this package to the public source repository. Verify the package's
-visibility after its first publication; GitHub documents that new packages may
-start private depending on access settings.
+links this package to the public source repository. The v0.7.0 publish workflow
+passed, and the package settings show public visibility. The package page is
+linked above.
 
-## Install after publication
+## Install
 
 GitHub Packages requires authentication even for public npm packages. Log in
 with a GitHub personal access token (classic) that has `read:packages`, following
